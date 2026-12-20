@@ -7,13 +7,16 @@ all:
     ansible_user: opc
     enderpin_root: /srv/enderpin
     # Pinned controller-side binaries, enderpin v0.4.3 release assets.
-    # These literal paths exist on the operator Mac (~/.enderpin-cd/bin) and are
-    # recreated by .github/workflows/deploy.yml on each GitHub-hosted macos-15-arm64
-    # run (download from the v0.4.3 release + sha256 verify). Manual deploys from
-    # the Mac and CI therefore resolve the exact same pinned binaries.
-    enderpin_inspector: /Users/aobahibino/.enderpin-cd/bin/enderpin-darwin-arm64
+    # These literal paths are recreated by .github/workflows/deploy.yml on each
+    # GitHub-hosted ubuntu-latest run (download from the v0.4.3 release +
+    # sha256 verify). The CI controller is linux-x64; the binary deployed to
+    # the server stays linux-arm64 (target host is aarch64). Verified: the
+    # linux-x64 and darwin-arm64 v0.4.3 inspectors produce byte-identical
+    # resolved config for all targets, so manual deploys from the Mac (via the
+    # override inventory ~/.enderpin-cd/inventory-mac.yml) resolve identically.
+    enderpin_inspector: /Users/aobahibino/.enderpin-cd/bin/enderpin-linux-x64
     enderpin_inspector_version: "0.4.3"
-    enderpin_inspector_sha256: bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491
+    enderpin_inspector_sha256: 12a207080210abcf522274731f4d29f32150df9afa56be2e0fef3ebba083e4ac
     enderpin_binary: /Users/aobahibino/.enderpin-cd/bin/enderpin-linux-arm64
     enderpin_binary_version: "0.4.3"
     enderpin_binary_sha256: 3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282

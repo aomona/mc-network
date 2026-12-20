@@ -1,10 +1,11 @@
 # Adapted from deploy/github-actions.yml (enderpin v0.4.3 template) for
-# GitHub-hosted macos-15-arm64 runners (free for this public repository).
+# GitHub-hosted ubuntu-latest runners (free for this public repository).
 #
 # Each run starts from a clean ephemeral VM, so every job re-creates the
 # literal controller paths pinned in deploy/ansible/inventory.yml:
 #   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.3 release
-#     binaries, downloaded and sha256-verified on every run
+#     binaries (linux-x64 inspector + linux-arm64 server binary), downloaded
+#     and sha256-verified on every run
 #   - /Users/aobahibino/.enderpin-cd/state/ last.json deployment record,
 #     persisted across runs with actions/cache
 # SSH to opc@129.225.132.162 uses the dedicated CD key (secret
@@ -32,7 +33,7 @@ env:
   ENDERPIN_CD_ROOT: /Users/aobahibino/.enderpin-cd
 jobs:
   plan:
-    runs-on: macos-15-arm64
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -46,7 +47,7 @@ jobs:
           sudo chown -R runner "$ENDERPIN_CD_ROOT"
           work=$(mktemp -d)
           cd "$work"
-          for asset in enderpin-darwin-arm64 enderpin-linux-arm64; do
+          for asset in enderpin-linux-x64 enderpin-linux-arm64; do
             curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
@@ -54,8 +55,8 @@ jobs:
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491  enderpin-darwin-arm64" | shasum -a 256 -c -
-          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | shasum -a 256 -c -
+          echo "12a207080210abcf522274731f4d29f32150df9afa56be2e0fef3ebba083e4ac  enderpin-linux-x64" | sha256sum -c -
+          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
@@ -82,7 +83,7 @@ jobs:
   deploy:
     needs: plan
     environment: minecraft-production
-    runs-on: macos-15-arm64
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -96,7 +97,7 @@ jobs:
           sudo chown -R runner "$ENDERPIN_CD_ROOT"
           work=$(mktemp -d)
           cd "$work"
-          for asset in enderpin-darwin-arm64 enderpin-linux-arm64; do
+          for asset in enderpin-linux-x64 enderpin-linux-arm64; do
             curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
@@ -104,8 +105,8 @@ jobs:
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491  enderpin-darwin-arm64" | shasum -a 256 -c -
-          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | shasum -a 256 -c -
+          echo "12a207080210abcf522274731f4d29f32150df9afa56be2e0fef3ebba083e4ac  enderpin-linux-x64" | sha256sum -c -
+          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
