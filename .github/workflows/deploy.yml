@@ -1,0 +1,155 @@
+# Adapted from deploy/github-actions.yml (enderpin v0.4.3 template) for
+# GitHub-hosted macos-15-arm64 runners (free for this public repository).
+#
+# Each run starts from a clean ephemeral VM, so every job re-creates the
+# literal controller paths pinned in deploy/ansible/inventory.yml:
+#   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.3 release
+#     binaries, downloaded and sha256-verified on every run
+#   - /Users/aobahibino/.enderpin-cd/state/ last.json deployment record,
+#     persisted across runs with actions/cache
+# SSH to opc@129.225.132.162 uses the dedicated CD key (secret
+# ENDERPIN_SSH_KEY, public key installed on the server with `restrict`).
+name: Deploy Minecraft network
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - 'client/**'
+      - '.gitignore'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: minecraft-production
+  cancel-in-progress: false
+env:
+  ENDERPIN_SECRET_REFERENCE: github:ENDERPIN_VAULT
+  ENDERPIN_SECRET_REVISION: ${{ vars.ENDERPIN_SECRET_REVISION }}
+  ENDERPIN_MANAGE_VPN: ${{ vars.ENDERPIN_MANAGE_VPN }}
+  ENDERPIN_STATE: /Users/aobahibino/.enderpin-cd/state
+  ENDERPIN_CD_ROOT: /Users/aobahibino/.enderpin-cd
+jobs:
+  plan:
+    runs-on: macos-15-arm64
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Prepare pinned enderpin binaries
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$ENDERPIN_CD_ROOT/bin" "$ENDERPIN_CD_ROOT/state"
+          sudo chown -R runner "$ENDERPIN_CD_ROOT"
+          work=$(mktemp -d)
+          cd "$work"
+          for asset in enderpin-darwin-arm64 enderpin-linux-arm64; do
+            curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
+            mkdir -p "x-$asset"
+            tar xzf "$asset.tgz" -C "x-$asset"
+            cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
+            chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
+          done
+          cd "$ENDERPIN_CD_ROOT/bin"
+          echo "bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491  enderpin-darwin-arm64" | shasum -a 256 -c -
+          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | shasum -a 256 -c -
+      - name: Restore previous deployment record
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.ENDERPIN_STATE }}
+          key: enderpin-state-${{ github.run_id }}
+          restore-keys: enderpin-state-
+      - name: Install deployment tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/enderpin-ansible"
+          "$RUNNER_TEMP/enderpin-ansible/bin/pip" install -r deploy/ansible/requirements.txt
+      - name: Prepare the non-secret manifest and effective diff
+        run: |
+          mkdir -p "$RUNNER_TEMP/enderpin-review"
+          "$RUNNER_TEMP/enderpin-ansible/bin/python" -B deploy/cd.py plan \
+            --manifest "$RUNNER_TEMP/enderpin-review/manifest.json" \
+            --previous "$ENDERPIN_STATE/last.json"
+          cat "$RUNNER_TEMP/enderpin-review/manifest.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-review
+          path: ${{ runner.temp }}/enderpin-review/
+          if-no-files-found: error
+          retention-days: 30
+  deploy:
+    needs: plan
+    environment: minecraft-production
+    runs-on: macos-15-arm64
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Prepare pinned enderpin binaries
+        run: |
+          set -euo pipefail
+          sudo mkdir -p "$ENDERPIN_CD_ROOT/bin" "$ENDERPIN_CD_ROOT/state"
+          sudo chown -R runner "$ENDERPIN_CD_ROOT"
+          work=$(mktemp -d)
+          cd "$work"
+          for asset in enderpin-darwin-arm64 enderpin-linux-arm64; do
+            curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
+            mkdir -p "x-$asset"
+            tar xzf "$asset.tgz" -C "x-$asset"
+            cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
+            chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
+          done
+          cd "$ENDERPIN_CD_ROOT/bin"
+          echo "bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491  enderpin-darwin-arm64" | shasum -a 256 -c -
+          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | shasum -a 256 -c -
+      - name: Restore previous deployment record
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.ENDERPIN_STATE }}
+          key: enderpin-state-${{ github.run_id }}
+          restore-keys: enderpin-state-
+      - uses: actions/download-artifact@v4
+        with:
+          name: deployment-review
+          path: ${{ runner.temp }}/enderpin-review/
+      - name: Configure SSH to the game server
+        env:
+          ENDERPIN_SSH_KEY: ${{ secrets.ENDERPIN_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$ENDERPIN_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          cat > ~/.ssh/known_hosts <<'EOF'
+          129.225.132.162 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHBiZxD95sqm2sRsvhEvekSCOnlKabm1EVMwDlC3mqzC
+          EOF
+          chmod 644 ~/.ssh/known_hosts
+          ssh -o BatchMode=yes -o IdentitiesOnly=yes opc@129.225.132.162 'echo ssh-ok'
+      - name: Install deployment tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/enderpin-ansible"
+          "$RUNNER_TEMP/enderpin-ansible/bin/pip" install -r deploy/ansible/requirements.txt
+      - name: Apply exactly the reviewed inputs
+        env:
+          ENDERPIN_VAULT: ${{ secrets.ENDERPIN_VAULT }}
+          ENDERPIN_VAULT_PASSWORD: ${{ secrets.ENDERPIN_VAULT_PASSWORD }}
+        run: |
+          "$RUNNER_TEMP/enderpin-ansible/bin/python" -B deploy/cd.py apply \
+            --manifest "$RUNNER_TEMP/enderpin-review/manifest.json" \
+            --previous "$ENDERPIN_STATE/last.json" --record "$ENDERPIN_STATE/last.json"
+          cp "$ENDERPIN_STATE/last.json" "$RUNNER_TEMP/enderpin-review/applied.json"
+      - name: Persist deployment record
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.ENDERPIN_STATE }}
+          key: enderpin-state-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-applied
+          path: ${{ runner.temp }}/enderpin-review/applied.json
+          if-no-files-found: error
+          retention-days: 90

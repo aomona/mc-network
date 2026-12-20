@@ -6,11 +6,15 @@ all:
   vars:
     ansible_user: opc
     enderpin_root: /srv/enderpin
-    # Pinned controller-side binaries (this Mac), enderpin v0.4.3 release assets.
-    enderpin_inspector: /Users/aobahibino/Developer/U+26C4/bin/enderpin-darwin-arm64
+    # Pinned controller-side binaries, enderpin v0.4.3 release assets.
+    # These literal paths exist on the operator Mac (~/.enderpin-cd/bin) and are
+    # recreated by .github/workflows/deploy.yml on each GitHub-hosted macos-15-arm64
+    # run (download from the v0.4.3 release + sha256 verify). Manual deploys from
+    # the Mac and CI therefore resolve the exact same pinned binaries.
+    enderpin_inspector: /Users/aobahibino/.enderpin-cd/bin/enderpin-darwin-arm64
     enderpin_inspector_version: "0.4.3"
-    enderpin_inspector_sha256: 540b1e8bf26bc7c59afb0d0c2638b4b07a43d2d96f062d5c9371636bea6966b4
-    enderpin_binary: /Users/aobahibino/Developer/U+26C4/bin/enderpin-linux-arm64
+    enderpin_inspector_sha256: bea9525b504d4c810adab39a5e836af3c6eab6719690aca1cd1b7cb4de4e1491
+    enderpin_binary: /Users/aobahibino/.enderpin-cd/bin/enderpin-linux-arm64
     enderpin_binary_version: "0.4.3"
     enderpin_binary_sha256: 3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282
     # EULA reviewed and accepted by the operator on 2026-12-20.
