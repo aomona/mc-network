@@ -1,0 +1,117 @@
+format = 4
+minecraft = "26.4.1"
+
+# --- 共有パッケージグループ ---
+
+# Fabricバックエンド共通（survival / creative-flat / creative-seed）
+[groups.backend.packages.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+
+[groups.backend.packages.lithium]
+modrinth = "lithium"
+kind = "mod"
+
+[groups.backend.packages.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+
+[groups.backend.packages.fabricproxy-lite]
+modrinth = "fabricproxy-lite"
+kind = "mod"
+
+[groups.backend.packages.carpet]
+modrinth = "carpet"
+kind = "mod"
+
+# クライアント（このMac）
+[groups.client.packages.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+
+[groups.client.packages.sodium]
+modrinth = "sodium"
+kind = "mod"
+
+[groups.client.packages.iris]
+modrinth = "iris"
+kind = "mod"
+
+[groups.client.packages.immediatelyfast]
+modrinth = "immediatelyfast"
+kind = "mod"
+
+[groups.client.packages.entityculling]
+modrinth = "entityculling"
+kind = "mod"
+
+[groups.client.packages.modmenu]
+modrinth = "modmenu"
+kind = "mod"
+prerelease = true # 26.4.1向けはbetaのみのため許可
+
+[groups.client.packages.xaeros-minimap]
+modrinth = "xaeros-minimap"
+kind = "mod"
+
+[groups.client.packages.xaeros-world-map]
+modrinth = "xaeros-world-map"
+kind = "mod"
+
+# masa mods（クライアント側）
+[groups.client.packages.malilib]
+modrinth = "malilib"
+kind = "mod"
+
+[groups.client.packages.tweakeroo]
+modrinth = "tweakeroo"
+kind = "mod"
+
+[groups.client.packages.item-scroller]
+modrinth = "item-scroller"
+kind = "mod"
+
+[groups.client.packages.litematica]
+modrinth = "litematica"
+kind = "mod"
+
+[groups.client.packages.minihud]
+modrinth = "minihud"
+kind = "mod"
+
+# --- プロファイル ---
+
+[profiles.fabric-backend]
+type = "server"
+loader = "fabric"
+groups = ["backend"]
+memory_mib = 1536
+
+# --- ターゲット ---
+
+[targets.client]
+type = "client"
+loader = "fabric"
+groups = ["client"]
+
+[targets.lobby]
+type = "server"
+loader = "paper"
+loader_version = "79" # 26.4.1は現時点で全ビルドがALPHAチャンネルのため明示固定
+memory_mib = 512
+
+[targets.survival]
+profile = "fabric-backend"
+
+[targets.creative-flat]
+profile = "fabric-backend"
+memory_mib = 1024
+
+[targets.creative-seed]
+profile = "fabric-backend"
+
+[targets.proxy]
+type = "proxy"
+loader = "velocity"
+loader_version = "4.4.1"
+memory_mib = 512

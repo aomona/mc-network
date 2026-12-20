@@ -1,0 +1,63 @@
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+      ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  vars:
+    ansible_user: REPLACE_WITH_SSH_USER
+    enderpin_root: /srv/enderpin
+    # Pinned controller-side binaries (this Mac). Place the v0.4.3 release
+    # binaries under ./bin/ and fill in the SHA-256 of the Linux binary.
+    enderpin_inspector: /Users/aobahibino/Developer/U+26C4/bin/enderpin-darwin-arm64
+    enderpin_inspector_version: "0.4.3"
+    enderpin_inspector_sha256: 540b1e8bf26bc7c59afb0d0c2638b4b07a43d2d96f062d5c9371636bea6966b4
+    enderpin_binary: /Users/aobahibino/Developer/U+26C4/bin/enderpin-linux-x64
+    enderpin_binary_version: "0.4.3"
+    enderpin_binary_sha256: REPLACE_WITH_LINUX_BINARY_SHA256
+    # Set true only after reviewing https://aka.ms/MinecraftEULA
+    enderpin_accept_eula: false
+    # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1
+    enderpin_proxy_address: 127.0.0.1
+    enderpin_backend_interface: lo
+    enderpin_backends:
+      lobby: 127.0.0.1:25566
+      survival: 127.0.0.1:25567
+      creative-flat: 127.0.0.1:25568
+      creative-seed: 127.0.0.1:25569
+    enderpin_try: [lobby]
+  children:
+    minecraft:
+      hosts:
+        mc1:
+          ansible_host: REPLACE_WITH_HOST_IP_OR_DNS
+          enderpin_instances:
+            - name: proxy
+              workspace: .
+              target: proxy
+              address: 0.0.0.0
+              port: 25565
+              integration: velocity
+            - name: lobby
+              workspace: .
+              target: lobby
+              address: 127.0.0.1
+              port: 25566
+              integration: velocity
+            - name: survival
+              workspace: .
+              target: survival
+              address: 127.0.0.1
+              port: 25567
+              integration: velocity
+            - name: creative-flat
+              workspace: .
+              target: creative-flat
+              address: 127.0.0.1
+              port: 25568
+              integration: velocity
+            - name: creative-seed
+              workspace: .
+              target: creative-seed
+              address: 127.0.0.1
+              port: 25569
+              integration: velocity

@@ -1,0 +1,1243 @@
+format = 4
+
+[targets.client]
+fingerprint = "f1d4700b0fdf5c57f953a32164954abaeab77b8e4b4e7df3640808e49d8e1e959e7990e8c9ed0c9de7cc956bbe2b1010709bb4b722141cd06521ddccec89f84c"
+minecraft = "26.4.1"
+loader = "fabric"
+
+[targets.client.requests.entityculling]
+modrinth = "entityculling"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.immediatelyfast]
+modrinth = "immediatelyfast"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.iris]
+modrinth = "iris"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.item-scroller]
+modrinth = "item-scroller"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.litematica]
+modrinth = "litematica"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.malilib]
+modrinth = "malilib"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.minihud]
+modrinth = "minihud"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.modmenu]
+modrinth = "modmenu"
+kind = "mod"
+prerelease = true
+
+[targets.client.requests.sodium]
+modrinth = "sodium"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.tweakeroo]
+modrinth = "tweakeroo"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.xaeros-minimap]
+modrinth = "xaeros-minimap"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.xaeros-world-map]
+modrinth = "xaeros-world-map"
+kind = "mod"
+prerelease = false
+
+[[targets.client.packages]]
+key = "modrinth:1bokaNcj"
+name = "xaeros-minimap"
+kind = "mod"
+project = "1bokaNcj"
+version = "RtnsXSIr"
+version_number = "fabric-26.4-26.6.4"
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/RtnsXSIr/xaerominimap-fabric-26.4-26.6.4.jar"
+filename = "xaerominimap-fabric-26.4-26.6.4.jar"
+sha512 = "b1e70dd1cc21a1e23e593f7ba32eb6ee11c596b8b501f9341fad7c774c0e1590f51c429c599fb7c9cc3b051a88552a40e2a86cf81fac3eb7a8d8c6832cceaa65"
+size = 2214130
+default_sides = ["client"]
+roots = ["xaeros-minimap"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "gF3BGWvG"
+
+[[targets.client.packages]]
+key = "modrinth:5ZwdcRci"
+name = "immediatelyfast"
+kind = "mod"
+project = "5ZwdcRci"
+version = "VMPIPJjH"
+version_number = "1.18.0+26.4-fabric"
+url = "https://cdn.modrinth.com/data/5ZwdcRci/versions/VMPIPJjH/ImmediatelyFast-Fabric-1.18.0%2B26.4.jar"
+filename = "ImmediatelyFast-Fabric-1.18.0+26.4.jar"
+sha512 = "b17df2327e6053c9568cbee7bcd0f283b93f9520ebc70b5cfcd1499261ef8253d6216d932b1a288b561b2809c35804688df7f6948dae16f55a733d0b8be9895f"
+size = 105392
+default_sides = ["client"]
+roots = ["immediatelyfast"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:AANobbMI"
+name = "sodium"
+kind = "mod"
+project = "AANobbMI"
+version = "Q5eO2uNw"
+version_number = "mc26.4-0.9.4-fabric"
+url = "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar"
+filename = "sodium-fabric-0.9.4+mc26.4.jar"
+sha512 = "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391"
+size = 2228088
+default_sides = ["client"]
+roots = ["sodium"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:GcWjdA9I"
+name = "malilib"
+kind = "mod"
+project = "GcWjdA9I"
+version = "yh6oUbFh"
+version_number = "0.31.1"
+url = "https://cdn.modrinth.com/data/GcWjdA9I/versions/yh6oUbFh/malilib-fabric-26.4.1-0.31.1.jar"
+filename = "malilib-fabric-26.4.1-0.31.1.jar"
+sha512 = "34db76420cf13c4fdd1bf5f6e4fbf135af2773f2e0a601364c4a1729e129572b134c1937c8b201eda5688d4420321002118e48434b145100be89f4ac746c04ac"
+size = 2165072
+default_sides = ["client"]
+roots = ["malilib"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:JygyCSA4"
+name = "item-scroller"
+kind = "mod"
+project = "JygyCSA4"
+version = "6NUuMFBF"
+version_number = "0.34.2"
+url = "https://cdn.modrinth.com/data/JygyCSA4/versions/6NUuMFBF/itemscroller-fabric-26.4.1-0.34.2.jar"
+filename = "itemscroller-fabric-26.4.1-0.34.2.jar"
+sha512 = "fcde507f265f7a0c4e5e61526082d28c24a317e32fc2b7c5430ff58aaba84199640bf223bcdd526b2212245bb521f9d14362dba7967bd55556bbf5fd9eec7af9"
+size = 225099
+default_sides = ["client"]
+roots = ["item-scroller"]
+required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:NNAgCjsB"
+name = "entityculling"
+kind = "mod"
+project = "NNAgCjsB"
+version = "kPeEL9g4"
+version_number = "1.12.3"
+url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/kPeEL9g4/entityculling-fabric-1.12.3-mc26.4.jar"
+filename = "entityculling-fabric-1.12.3-mc26.4.jar"
+sha512 = "5daf2bded02d9c6648bea87febe9d2d5a870b66c36057543126bfb16efe10201ade14fd86a0627c4216f080c2f1cee405217205595d0cba51ef593e5de39d44f"
+size = 1525850
+default_sides = ["client"]
+roots = ["entityculling"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:NcUtCpym"
+name = "xaeros-world-map"
+kind = "mod"
+project = "NcUtCpym"
+version = "b2k8JmOb"
+version_number = "fabric-26.4-1.47.5"
+url = "https://cdn.modrinth.com/data/NcUtCpym/versions/b2k8JmOb/xaeroworldmap-fabric-26.4-1.47.5.jar"
+filename = "xaeroworldmap-fabric-26.4-1.47.5.jar"
+sha512 = "b1962ad227bedc3249bd0cf536f5b22f020a80eb8af15a7e2ed81a98842484723d93a78aab115a9d3933a01e683bcf7896e30f8a4e9b0a898228e08b2de32378"
+size = 1479621
+default_sides = ["client"]
+roots = ["xaeros-world-map"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "gF3BGWvG"
+
+[[targets.client.packages]]
+key = "modrinth:P7dR8mSH"
+name = "fabric-api"
+kind = "mod"
+project = "P7dR8mSH"
+version = "ePTbzLyF"
+version_number = "0.170.0+26.4.1"
+url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+filename = "fabric-api-0.170.0+26.4.1.jar"
+sha512 = "578441b06a128316751ee0747384d63dafac2d9af04d512ddce71fca07d23c704e457203760b9e35401e448f59962ad1899cd5edc580e1c207190e3f27c5baa9"
+size = 1846790
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["fabric-api"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:UMxybHE8"
+name = "minihud"
+kind = "mod"
+project = "UMxybHE8"
+version = "4GFB5dNX"
+version_number = "0.42.1"
+url = "https://cdn.modrinth.com/data/UMxybHE8/versions/4GFB5dNX/minihud-fabric-26.4.1-0.42.1.jar"
+filename = "minihud-fabric-26.4.1-0.42.1.jar"
+sha512 = "91df3059d33518bffa54963a5252ea1987ad81039a5d37487eeb550a6aa2a2a1086adbf60a899018aade7bafd3530382983fb4adb56fc1576ca06cdf372580a5"
+size = 952170
+default_sides = ["client"]
+roots = ["minihud"]
+required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:YL57xq9U"
+name = "iris"
+kind = "mod"
+project = "YL57xq9U"
+version = "nBF8yX1c"
+version_number = "1.12.5+26.4.1-fabric"
+url = "https://cdn.modrinth.com/data/YL57xq9U/versions/nBF8yX1c/iris-fabric-1.12.5%2Bmc26.4.1.jar"
+filename = "iris-fabric-1.12.5+mc26.4.1.jar"
+sha512 = "3b5e22f800751527dc4aec523b63cee8f227de561f191b639a82fc82439a53e3a6bfc3be9388c811511076c61744489e3c9d273c5c954f4ee3c70c81d5c0e0a2"
+size = 3358877
+default_sides = ["client"]
+roots = ["iris"]
+required = ["modrinth:AANobbMI"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:bEpr0Arc"
+name = "litematica"
+kind = "mod"
+project = "bEpr0Arc"
+version = "DjCTpnTQ"
+version_number = "0.30.2"
+url = "https://cdn.modrinth.com/data/bEpr0Arc/versions/DjCTpnTQ/litematica-fabric-26.4.1-0.30.2.jar"
+filename = "litematica-fabric-26.4.1-0.30.2.jar"
+sha512 = "4a738bf8e59c8663ff98f24447506263bb10f259da98515dd9abc7c28f33db6648127929e884a9f7ca51eefd349d388b7976feded01a78b8e1a44453c627058f"
+size = 2043216
+default_sides = ["client"]
+roots = ["litematica"]
+required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:eXts2L7r"
+name = "placeholder-api"
+kind = "mod"
+project = "eXts2L7r"
+version = "JQNA7QrS"
+version_number = "3.3.0+26.4"
+url = "https://cdn.modrinth.com/data/eXts2L7r/versions/JQNA7QrS/placeholder-api-3.3.0%2B26.4.jar"
+filename = "placeholder-api-3.3.0+26.4.jar"
+sha512 = "092b762b504baa51fa16a570571614574a496f689a6b7843b8081a41f558218d33b2ac9b0b46a8d281caa7040643b1d1899c796e6cb058055c50db00cfb83400"
+size = 256414
+default_sides = [
+    "client",
+    "server",
+]
+roots = []
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:mOgUt4GM"
+name = "modmenu"
+kind = "mod"
+project = "mOgUt4GM"
+version = "YGfRZrvk"
+version_number = "22.0.0-rc.3"
+url = "https://cdn.modrinth.com/data/mOgUt4GM/versions/YGfRZrvk/modmenu-22.0.0-rc.3.jar"
+filename = "modmenu-22.0.0-rc.3.jar"
+sha512 = "98e752119c77a9bc2ff455edfff0c011ca7de94f3fc3121fb9cd397addb920d5d5196b64cd2d37f9ee87df4fa59a515b80ae58b7aa1a97e63554ce49b36e9db3"
+size = 897775
+default_sides = ["client"]
+roots = ["modmenu"]
+required = [
+    "modrinth:P7dR8mSH",
+    "modrinth:eXts2L7r",
+]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:t5wuYk45"
+name = "tweakeroo"
+kind = "mod"
+project = "t5wuYk45"
+version = "LLXaatVp"
+version_number = "0.31.2"
+url = "https://cdn.modrinth.com/data/t5wuYk45/versions/LLXaatVp/tweakeroo-fabric-26.4.1-0.31.2.jar"
+filename = "tweakeroo-fabric-26.4.1-0.31.2.jar"
+sha512 = "84a45d81cc58578739d541cdee0a60ed5e0ce83e3d7d1d73b98b94c2d2f5eea686a8dd7e6fef0d22530814689f4352e741269b559ffe676ae13c9960124d3827"
+size = 711188
+default_sides = ["client"]
+roots = ["tweakeroo"]
+required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[targets.creative-flat]
+fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+minecraft = "26.4.1"
+loader = "fabric"
+
+[targets.creative-flat.requests.carpet]
+modrinth = "carpet"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.fabricproxy-lite]
+modrinth = "fabricproxy-lite"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.lithium]
+modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[[targets.creative-flat.packages]]
+key = "modrinth:8dI2tmqs"
+name = "fabricproxy-lite"
+kind = "mod"
+project = "8dI2tmqs"
+version = "ghr5GlmJ"
+version_number = "v2.13.0"
+url = "https://cdn.modrinth.com/data/8dI2tmqs/versions/ghr5GlmJ/FabricProxy-Lite-2.13.0.jar"
+filename = "FabricProxy-Lite-2.13.0.jar"
+sha512 = "51877b4c19e6fad1054ed16e6e81d849714da7d829b0a294c8cf8409842b92642635ddd448000d2c9b3d2c843b7b552b27be223fa61ad41b0f3a99c76932fb0e"
+size = 73423
+default_sides = ["server"]
+roots = ["fabricproxy-lite"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:P7dR8mSH"
+name = "fabric-api"
+kind = "mod"
+project = "P7dR8mSH"
+version = "ePTbzLyF"
+version_number = "0.170.0+26.4.1"
+url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+filename = "fabric-api-0.170.0+26.4.1.jar"
+sha512 = "578441b06a128316751ee0747384d63dafac2d9af04d512ddce71fca07d23c704e457203760b9e35401e448f59962ad1899cd5edc580e1c207190e3f27c5baa9"
+size = 1846790
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["fabric-api"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:TQTTVgYE"
+name = "carpet"
+kind = "mod"
+project = "TQTTVgYE"
+version = "3vL3AIxh"
+version_number = "26.4.1"
+url = "https://cdn.modrinth.com/data/TQTTVgYE/versions/3vL3AIxh/fabric-carpet-26.4.1%2Bv261219.jar"
+filename = "fabric-carpet-26.4.1+v261219.jar"
+sha512 = "0c57e34ba36c529a62d82d309c4446a4a425b8637a8788aba54623f42d20c0ba3d76beeeb23e27475bf9d6b4cca34e4b180875173b00052865693c22729f3b88"
+size = 1723755
+default_sides = ["server"]
+roots = ["carpet"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:gvQqBUqZ"
+name = "lithium"
+kind = "mod"
+project = "gvQqBUqZ"
+version = "8yeb3Imo"
+version_number = "mc26.4-0.27.1-fabric"
+url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+filename = "lithium-fabric-0.27.1+mc26.4.jar"
+sha512 = "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a"
+size = 926695
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["lithium"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:uXXizFIs"
+name = "ferrite-core"
+kind = "mod"
+project = "uXXizFIs"
+version = "d5ddUdiB"
+version_number = "9.0.0-fabric"
+url = "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+filename = "ferritecore-9.0.0-fabric.jar"
+sha512 = "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+size = 72677
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["ferrite-core"]
+required = []
+incompatible = []
+optional = []
+
+[targets.creative-seed]
+fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+minecraft = "26.4.1"
+loader = "fabric"
+
+[targets.creative-seed.requests.carpet]
+modrinth = "carpet"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.fabricproxy-lite]
+modrinth = "fabricproxy-lite"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.lithium]
+modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[[targets.creative-seed.packages]]
+key = "modrinth:8dI2tmqs"
+name = "fabricproxy-lite"
+kind = "mod"
+project = "8dI2tmqs"
+version = "ghr5GlmJ"
+version_number = "v2.13.0"
+url = "https://cdn.modrinth.com/data/8dI2tmqs/versions/ghr5GlmJ/FabricProxy-Lite-2.13.0.jar"
+filename = "FabricProxy-Lite-2.13.0.jar"
+sha512 = "51877b4c19e6fad1054ed16e6e81d849714da7d829b0a294c8cf8409842b92642635ddd448000d2c9b3d2c843b7b552b27be223fa61ad41b0f3a99c76932fb0e"
+size = 73423
+default_sides = ["server"]
+roots = ["fabricproxy-lite"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-seed.packages]]
+key = "modrinth:P7dR8mSH"
+name = "fabric-api"
+kind = "mod"
+project = "P7dR8mSH"
+version = "ePTbzLyF"
+version_number = "0.170.0+26.4.1"
+url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+filename = "fabric-api-0.170.0+26.4.1.jar"
+sha512 = "578441b06a128316751ee0747384d63dafac2d9af04d512ddce71fca07d23c704e457203760b9e35401e448f59962ad1899cd5edc580e1c207190e3f27c5baa9"
+size = 1846790
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["fabric-api"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-seed.packages]]
+key = "modrinth:TQTTVgYE"
+name = "carpet"
+kind = "mod"
+project = "TQTTVgYE"
+version = "3vL3AIxh"
+version_number = "26.4.1"
+url = "https://cdn.modrinth.com/data/TQTTVgYE/versions/3vL3AIxh/fabric-carpet-26.4.1%2Bv261219.jar"
+filename = "fabric-carpet-26.4.1+v261219.jar"
+sha512 = "0c57e34ba36c529a62d82d309c4446a4a425b8637a8788aba54623f42d20c0ba3d76beeeb23e27475bf9d6b4cca34e4b180875173b00052865693c22729f3b88"
+size = 1723755
+default_sides = ["server"]
+roots = ["carpet"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-seed.packages]]
+key = "modrinth:gvQqBUqZ"
+name = "lithium"
+kind = "mod"
+project = "gvQqBUqZ"
+version = "8yeb3Imo"
+version_number = "mc26.4-0.27.1-fabric"
+url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+filename = "lithium-fabric-0.27.1+mc26.4.jar"
+sha512 = "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a"
+size = 926695
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["lithium"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.creative-seed.packages]]
+key = "modrinth:uXXizFIs"
+name = "ferrite-core"
+kind = "mod"
+project = "uXXizFIs"
+version = "d5ddUdiB"
+version_number = "9.0.0-fabric"
+url = "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+filename = "ferritecore-9.0.0-fabric.jar"
+sha512 = "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+size = 72677
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["ferrite-core"]
+required = []
+incompatible = []
+optional = []
+
+[targets.lobby]
+fingerprint = "7d56b43c7bad954af5f3f6a48c6031ebdeae6ad5a36e1e12b5379b72a77f8bdef3fe444881bc229c4715bf3e9413597c1f3e82050bda36288bde5af162a2bf1d"
+minecraft = "26.4.1"
+loader = "paper"
+packages = []
+
+[targets.lobby.requests]
+
+[targets.proxy]
+fingerprint = "79932e299cb570d66d682f57febca3d48b8e852d1dac05194a101d15359c09b24dbbf3ade7af9a086d5c5fd2ec3ec3b3e901675e0237d27ed6a9c9e136753648"
+minecraft = "26.4.1"
+loader = "velocity"
+packages = []
+
+[targets.proxy.requests]
+
+[targets.survival]
+fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+minecraft = "26.4.1"
+loader = "fabric"
+
+[targets.survival.requests.carpet]
+modrinth = "carpet"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.fabric-api]
+modrinth = "fabric-api"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.fabricproxy-lite]
+modrinth = "fabricproxy-lite"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.lithium]
+modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[[targets.survival.packages]]
+key = "modrinth:8dI2tmqs"
+name = "fabricproxy-lite"
+kind = "mod"
+project = "8dI2tmqs"
+version = "ghr5GlmJ"
+version_number = "v2.13.0"
+url = "https://cdn.modrinth.com/data/8dI2tmqs/versions/ghr5GlmJ/FabricProxy-Lite-2.13.0.jar"
+filename = "FabricProxy-Lite-2.13.0.jar"
+sha512 = "51877b4c19e6fad1054ed16e6e81d849714da7d829b0a294c8cf8409842b92642635ddd448000d2c9b3d2c843b7b552b27be223fa61ad41b0f3a99c76932fb0e"
+size = 73423
+default_sides = ["server"]
+roots = ["fabricproxy-lite"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:P7dR8mSH"
+name = "fabric-api"
+kind = "mod"
+project = "P7dR8mSH"
+version = "ePTbzLyF"
+version_number = "0.170.0+26.4.1"
+url = "https://cdn.modrinth.com/data/P7dR8mSH/versions/ePTbzLyF/fabric-api-0.170.0%2B26.4.1.jar"
+filename = "fabric-api-0.170.0+26.4.1.jar"
+sha512 = "578441b06a128316751ee0747384d63dafac2d9af04d512ddce71fca07d23c704e457203760b9e35401e448f59962ad1899cd5edc580e1c207190e3f27c5baa9"
+size = 1846790
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["fabric-api"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:TQTTVgYE"
+name = "carpet"
+kind = "mod"
+project = "TQTTVgYE"
+version = "3vL3AIxh"
+version_number = "26.4.1"
+url = "https://cdn.modrinth.com/data/TQTTVgYE/versions/3vL3AIxh/fabric-carpet-26.4.1%2Bv261219.jar"
+filename = "fabric-carpet-26.4.1+v261219.jar"
+sha512 = "0c57e34ba36c529a62d82d309c4446a4a425b8637a8788aba54623f42d20c0ba3d76beeeb23e27475bf9d6b4cca34e4b180875173b00052865693c22729f3b88"
+size = 1723755
+default_sides = ["server"]
+roots = ["carpet"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:gvQqBUqZ"
+name = "lithium"
+kind = "mod"
+project = "gvQqBUqZ"
+version = "8yeb3Imo"
+version_number = "mc26.4-0.27.1-fabric"
+url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+filename = "lithium-fabric-0.27.1+mc26.4.jar"
+sha512 = "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a"
+size = 926695
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["lithium"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:uXXizFIs"
+name = "ferrite-core"
+kind = "mod"
+project = "uXXizFIs"
+version = "d5ddUdiB"
+version_number = "9.0.0-fabric"
+url = "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+filename = "ferritecore-9.0.0-fabric.jar"
+sha512 = "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+size = 72677
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["ferrite-core"]
+required = []
+incompatible = []
+optional = []
+
+[runtimes.client]
+fingerprint = "8e7c2b01758cf6a55e2fcfd0358967840781cc9389137a00c1910cfcef19931aadad9b3dba56d3710230414150868daa9398d832f8e063b9d1ff71a23368f25c"
+minecraft = "26.4.1"
+loader = "fabric"
+loader_version = "0.20.1"
+fabric_jvm = [
+    "-XX:+UnlockDiagnosticVMOptions",
+    "-XX:-UseBASE64Intrinsics",
+    "-DFabricMcEmu= net.minecraft.client.main.Main ",
+]
+
+[runtimes.client.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.client.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.client.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.client.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.client.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.client.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.client.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar"
+algorithm = "sha512"
+hash = "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928"
+filename = "asm-9.10.1.jar"
+size = 126151
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar"
+algorithm = "sha512"
+hash = "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b"
+filename = "asm-analysis-9.10.1.jar"
+size = 35140
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar"
+algorithm = "sha512"
+hash = "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823"
+filename = "asm-commons-9.10.1.jar"
+size = 74840
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar"
+algorithm = "sha512"
+hash = "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768"
+filename = "asm-tree-9.10.1.jar"
+size = 51958
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar"
+algorithm = "sha512"
+hash = "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c"
+filename = "asm-util-9.10.1.jar"
+size = 95628
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar"
+algorithm = "sha512"
+hash = "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b"
+filename = "sponge-mixin-0.17.5+mixin.0.8.7.jar"
+size = 1551593
+
+[[runtimes.client.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar"
+algorithm = "sha1"
+hash = "7c7f9831e9f27b303d5d08decb5f4258a9f03296"
+filename = "fabric-loader-0.20.1.jar"
+
+[runtimes.creative-flat]
+fingerprint = "c01f2ae7923e1728aa0ae70db30d0306dd2de5fd834c94583e0e1ec472a1554d1fe6aa213a9fd22affd8247b0ea5779311b4a7e4f032eb6536b0a3e593576c3d"
+minecraft = "26.4.1"
+loader = "fabric"
+loader_version = "0.20.1"
+fabric_jvm = [
+    "-XX:+UnlockDiagnosticVMOptions",
+    "-XX:-UseBASE64Intrinsics",
+]
+
+[runtimes.creative-flat.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.creative-flat.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.creative-flat.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.creative-flat.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.creative-flat.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.creative-flat.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.creative-flat.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar"
+algorithm = "sha512"
+hash = "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928"
+filename = "asm-9.10.1.jar"
+size = 126151
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar"
+algorithm = "sha512"
+hash = "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b"
+filename = "asm-analysis-9.10.1.jar"
+size = 35140
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar"
+algorithm = "sha512"
+hash = "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823"
+filename = "asm-commons-9.10.1.jar"
+size = 74840
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar"
+algorithm = "sha512"
+hash = "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768"
+filename = "asm-tree-9.10.1.jar"
+size = 51958
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar"
+algorithm = "sha512"
+hash = "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c"
+filename = "asm-util-9.10.1.jar"
+size = 95628
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar"
+algorithm = "sha512"
+hash = "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b"
+filename = "sponge-mixin-0.17.5+mixin.0.8.7.jar"
+size = 1551593
+
+[[runtimes.creative-flat.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar"
+algorithm = "sha1"
+hash = "7c7f9831e9f27b303d5d08decb5f4258a9f03296"
+filename = "fabric-loader-0.20.1.jar"
+
+[runtimes.creative-seed]
+fingerprint = "c01f2ae7923e1728aa0ae70db30d0306dd2de5fd834c94583e0e1ec472a1554d1fe6aa213a9fd22affd8247b0ea5779311b4a7e4f032eb6536b0a3e593576c3d"
+minecraft = "26.4.1"
+loader = "fabric"
+loader_version = "0.20.1"
+fabric_jvm = [
+    "-XX:+UnlockDiagnosticVMOptions",
+    "-XX:-UseBASE64Intrinsics",
+]
+
+[runtimes.creative-seed.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.creative-seed.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.creative-seed.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.creative-seed.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.creative-seed.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.creative-seed.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.creative-seed.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar"
+algorithm = "sha512"
+hash = "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928"
+filename = "asm-9.10.1.jar"
+size = 126151
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar"
+algorithm = "sha512"
+hash = "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b"
+filename = "asm-analysis-9.10.1.jar"
+size = 35140
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar"
+algorithm = "sha512"
+hash = "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823"
+filename = "asm-commons-9.10.1.jar"
+size = 74840
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar"
+algorithm = "sha512"
+hash = "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768"
+filename = "asm-tree-9.10.1.jar"
+size = 51958
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar"
+algorithm = "sha512"
+hash = "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c"
+filename = "asm-util-9.10.1.jar"
+size = 95628
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar"
+algorithm = "sha512"
+hash = "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b"
+filename = "sponge-mixin-0.17.5+mixin.0.8.7.jar"
+size = 1551593
+
+[[runtimes.creative-seed.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar"
+algorithm = "sha1"
+hash = "7c7f9831e9f27b303d5d08decb5f4258a9f03296"
+filename = "fabric-loader-0.20.1.jar"
+
+[runtimes.lobby]
+fingerprint = "5f84297cd83a6447edbf4702dde3a5ffee25bc7b1e77219d6751ead9acc0b0520b6471488885e710f22663cfcdf8719ef6c0a942609f61a60454061f99ea78ca"
+minecraft = "26.4.1"
+loader = "paper"
+loader_version = "79"
+fabric_libraries = []
+fabric_jvm = []
+
+[runtimes.lobby.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.lobby.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.lobby.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.lobby.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.lobby.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.lobby.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.lobby.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[runtimes.lobby.server_jar]
+url = "https://fill-data.papermc.io/v1/objects/74dcfe8f55c3309e6b3f94d7886b566c3b507b5bae999a242e6a2f73e7a4a7d6/paper-26.4.1-79.jar"
+algorithm = "sha256"
+hash = "74dcfe8f55c3309e6b3f94d7886b566c3b507b5bae999a242e6a2f73e7a4a7d6"
+filename = "paper-26.4.1-79.jar"
+size = 55711868
+
+[runtimes.proxy]
+fingerprint = "775d2f5cfcecb1fcfd994e93e2f88229a70714f2c2d31b017589a4c53e35201eb64067207083b3ac3a5a70bc3ca166fe5ae4db2cff6cda93003d7aa7f6b2c139"
+minecraft = "26.4.1"
+loader = "velocity"
+loader_version = "4.4.1+1"
+fabric_libraries = []
+fabric_jvm = []
+
+[runtimes.proxy.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.proxy.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.proxy.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.proxy.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.proxy.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.proxy.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.proxy.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[runtimes.proxy.server_jar]
+url = "https://fill-data.papermc.io/v1/objects/b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78/velocity-4.4.1-1.jar"
+algorithm = "sha256"
+hash = "b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78"
+filename = "velocity-4.4.1-1.jar"
+size = 42533598
+
+[runtimes.survival]
+fingerprint = "c01f2ae7923e1728aa0ae70db30d0306dd2de5fd834c94583e0e1ec472a1554d1fe6aa213a9fd22affd8247b0ea5779311b4a7e4f032eb6536b0a3e593576c3d"
+minecraft = "26.4.1"
+loader = "fabric"
+loader_version = "0.20.1"
+fabric_jvm = [
+    "-XX:+UnlockDiagnosticVMOptions",
+    "-XX:-UseBASE64Intrinsics",
+]
+
+[runtimes.survival.metadata]
+url = "https://piston-meta.mojang.com/v1/packages/2e78ccd27d8b41f8450ba452a9d47689ee544578/26.4.1.json"
+algorithm = "sha1"
+hash = "2e78ccd27d8b41f8450ba452a9d47689ee544578"
+filename = "minecraft-26.4.1.json"
+
+[runtimes.survival.java]
+release = "jdk-25.0.5.1+2"
+major = 25
+
+[runtimes.survival.java.platforms.linux-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+filename = "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 140197557
+
+[runtimes.survival.java.platforms.linux-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+filename = "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+size = 141362230
+
+[runtimes.survival.java.platforms.macos-aarch64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+filename = "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 136452381
+
+[runtimes.survival.java.platforms.macos-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+algorithm = "sha256"
+hash = "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36"
+filename = "OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+size = 120339006
+
+[runtimes.survival.java.platforms.windows-x86_64]
+url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+algorithm = "sha256"
+hash = "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+filename = "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+size = 141295462
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar"
+algorithm = "sha512"
+hash = "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928"
+filename = "asm-9.10.1.jar"
+size = 126151
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar"
+algorithm = "sha512"
+hash = "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b"
+filename = "asm-analysis-9.10.1.jar"
+size = 35140
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar"
+algorithm = "sha512"
+hash = "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823"
+filename = "asm-commons-9.10.1.jar"
+size = 74840
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar"
+algorithm = "sha512"
+hash = "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768"
+filename = "asm-tree-9.10.1.jar"
+size = 51958
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar"
+algorithm = "sha512"
+hash = "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c"
+filename = "asm-util-9.10.1.jar"
+size = 95628
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar"
+algorithm = "sha512"
+hash = "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b"
+filename = "sponge-mixin-0.17.5+mixin.0.8.7.jar"
+size = 1551593
+
+[[runtimes.survival.fabric_libraries]]
+url = "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar"
+algorithm = "sha1"
+hash = "7c7f9831e9f27b303d5d08decb5f4258a9f03296"
+filename = "fabric-loader-0.20.1.jar"
