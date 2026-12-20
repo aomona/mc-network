@@ -10,7 +10,7 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 | --- | --- | --- | --- |
 | `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `0.0.0.0:25575`（公開＋VPN） | 入り口。online-mode=true、modern forwarding、`try=[survival]` |
 | `enderpin-survival` | `survival` (Fabric) | `127.0.0.1:25572` | サバイバル（シード固定） |
-| `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし・peaceful） |
+| `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし・Mobスポーンなし〈gamerule〉） |
 | `enderpin-creative_seed` | `creative-seed` (Fabric) | `127.0.0.1:25574` | クリエイティブ（survivalと同一シード） |
 | `mc-wss-server`（既存） | calcite 26.4 WSS | `10.77.0.3:25565` | 既存サーバー（無変更で稼働継続） |
 
@@ -51,7 +51,7 @@ enderpin run --target client --connect <プロキシのアドレス>:25575
 モブスポーン抑制はgameruleで設定済み（**26.4.1ではgamerule IDがsnake_case化**しており、旧 `doMobSpawning` は `spawn_mobs` に改名）:
 
 ```
-gamerule spawn_mobs false    # creative-flat に設定済み・level.datに保存済み
+gamerule spawn_mobs false    # creative-flat に設定済み・world/data/minecraft/game_rules.dat に保存済み（CI再デプロイ後も保持を確認）
 ```
 
 構造物なしは `generate-structures=false`（ワールド生成設定。gameruleには構造物生成の項目はない）で対応済み。creative-seed にも同じgameruleを適用する場合は同様に `gamerule spawn_mobs false` を実行
@@ -72,6 +72,18 @@ cd deploy/ansible
 - `enderpin_root`（`/srv/enderpin`）は事前に `root:root` モード `0711` で作成すること（プレイブックが暗黙作成すると最初のインスタンスユーザー所有・0700 になり他インスタンスから traverse できなくなる）
 - SELinux Enforcing のホストではデプロイ後に `semanage fcontext -a -t usr_t "/srv/enderpin(/.*)?" && restorecon -Rv /srv/enderpin` が必要
 - インスタンス名は `[a-z][a-z0-9_]{0,23}`（ハイフン不可。manifestのターゲット名とは別）
+
+## CI/CD（main push で自動デプロイ）
+
+`main` への push で GitHub Actions が **plan → apply** を自動実行する（`.github/workflows/deploy.yml`、ランナーは GitHub-hosted `ubuntu-latest`）。`README.md` / `docs/**` / `client/**` / `.gitignore` の変更はデプロイをトリガーしない（`paths-ignore`）。Actions タブから `workflow_dispatch` で手動実行も可能。
+
+- 各 run はクリーンな ephemeral VM 上で、inventory にピン留めされた**リテラルのコントローラパス**を再作成する：enderpin v0.4.3 リリース資産（linux-x64 inspector / linux-arm64 サーバー用バイナリ）をダウンロード→SHA256検証→配置
+- 前回デプロイ記録 `last.json` は `actions/cache`（`enderpin-state-*`）で run 間に永続化され、plan の diff（Added/Changed/Unchanged）に使われる
+- SSH は **CD専用鍵**（GitHub secret `ENDERPIN_SSH_KEY`。サーバーの `authorized_keys` には `restrict` 付きで登録済み）。ローカルコピー: `~/.enderpin-cd/ssh/enderpin_cd_ed25519`
+- GitHub Secrets: `ENDERPIN_VAULT`（暗号化vault.yml全文）/ `ENDERPIN_VAULT_PASSWORD` / `ENDERPIN_SSH_KEY`。Vars: `ENDERPIN_SECRET_REVISION`（vaultをローテーションしたら更新）/ `ENDERPIN_MANAGE_VPN=false`
+- `minecraft-production` environment は承認者なし＝pushで即デプロイ。手動承認を挟みたくなったら required reviewers を追加する
+- コントローラは linux-x64 だが、**linux-x64 と darwin-arm64 の v0.4.3 inspector は全ターゲットで解決結果がバイト一致**することを実測確認済み（x86_64 Linuxホストで実行比較）。サーバーへデプロイされるバイナリは linux-arm64 のまま
+- Macから手動デプロイする場合は override inventory `~/.enderpin-cd/inventory-mac.yml`（darwin-arm64 inspector ピン）を使う: `ansible-playbook -i ~/.enderpin-cd/inventory-mac.yml deploy.yml ...`
 
 ## プレイヤーの接続経路（解決済み）
 
