@@ -2,22 +2,24 @@
 
 Minecraft Java Edition **26.4.1** のマルチサーバーネットワークを [enderpin](https://github.com/aomona/enderpin) で管理するワークスペース。
 
-SMP とクリエイティブを掛け合わせた構成: ロビー（Paper）/ サバイバル（Fabric）/ クリエイティブ2種（Fabric）/ Velocity プロキシ、加えてこのMac用のFabricクライアント。
+SMP とクリエイティブを掛け合わせた構成: Velocity プロキシ / サバイバル（Fabric）/ クリエイティブ2種（Fabric）、加えてこのMac用のFabricクライアント。Paperロビー（`lobby` ターゲット）はmanifestに定義済みだが、初期デプロイではcalciteハブに役割を譲って未デプロイ（inventoryに1エントリ追加すればデプロイ可能）。
 
-## ターゲット構成
+## デプロイ済み構成（opc@129.225.132.162 / Oracle Linux 9 aarch64）
 
-| ターゲット | 種別 | ローダー | ポート（デプロイ時） | メモリ | 用途 |
-| --- | --- | --- | --- | --- | --- |
-| `proxy` | proxy | Velocity 4.4.1 | `10.77.0.3:25575`（VPNのみ） | 512 MiB | 入り口。online-mode=true、modern forwarding |
-| `lobby` | server | Paper build 79 | `127.0.0.1:25571` | 512 MiB | ロビー（superflat・構造物なし） |
-| `survival` | server | Fabric | `127.0.0.1:25572` | 1536 MiB | サバイバル（シード固定） |
-| `creative-flat` | server | Fabric | `127.0.0.1:25573` | 1024 MiB | クリエイティブ（superflat・構造物なし・モブスポーンなし） |
-| `creative-seed` | server | Fabric | `127.0.0.1:25574` | 1536 MiB | クリエイティブ（survivalと同一シード） |
-| `client` | client | Fabric | — | 2048 MiB | このMac用のクライアント |
+| サービス | ターゲット | Listen | 用途 |
+| --- | --- | --- | --- |
+| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `10.77.0.3:25575` | 入り口。online-mode=true、modern forwarding |
+| `enderpin-survival` | `survival` (Fabric) | `127.0.0.1:25572` | サバイバル（シード固定） |
+| `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし） |
+| `enderpin-creative_seed` | `creative-seed` (Fabric) | `127.0.0.1:25574` | クリエイティブ（survivalと同一シード） |
+| `mc-wss-server-2` | calcite nightly-2026-12-20 | WS `10.77.0.3:25580` / TCP `127.0.0.1:25581` | MonaLauncher WSSハブ（superflat・creative） |
+| `mc-wss-server`（既存） | calcite 26.4 | WS `10.77.0.3:25565` / TCP `127.0.0.1:25566` | 既存サーバー（無変更で稼働継続） |
 
 - **シード値**: `1437543890183167021`（survival と creative-seed で共通）
-- デプロイ先ホストは 2vCPU / 10GB RAM のためメモリは控えめ。`enderpin.toml` の `memory_mib` で調整可能
-- Paper build 79 は 26.4.1 が ALPHA チャンネルのみのため明示固定。STABLE が出たら `enderpin update` で追従
+- Velocity の `[servers]` 名は `survival` / `creative_flat` / `creative_seed`、`try = ["survival"]`
+- ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
+- firewalld の rich rule でゲートウェイ `10.77.0.1` から `25565`（既存）・`25575`・`25580` のみ許可（10月時点の既存ルールに倣って追加）
+- SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
 
 ## MOD構成
 
@@ -25,11 +27,12 @@ SMP とクリエイティブを掛け合わせた構成: ロビー（Paper）/ �
 - **クライアント**: fabric-api, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）
 
 既知の制約（26.4.1時点）:
-- Open Parties and Claims（Xaeroマップのサーバー側）は 26.3 までしかリリースがなく未導入。waypoint 共有などは使えない
+- Open Parties and Claims（Xaeroマップのサーバー側）は 26.3 までしかリリースがなく未導入
 - TweakerMore は 26.4 用のみで 26.4.1 非対応のため未導入
 - modmenu は 26.4.1 向けが beta のみのため `prerelease = true` で許可
+- Paper build 79 は 26.4.1 が ALPHA チャンネルのみのため明示固定（`lobby` ターゲット）
 
-## ローカル起動
+## ローカル起動（このMac）
 
 ```sh
 enderpin sync --target all          # 初回・構成変更時
@@ -40,14 +43,14 @@ enderpin login
 enderpin run --target client --connect <プロキシのアドレス>:25575
 ```
 
-注意: Paper はパスに `+` や `!` を含むディレクトリで起動できない（このワークスペースを `U+26C4` のようなパスに置くと lobby がローカル起動できない）。デプロイ先の `/srv/enderpin` は問題なし。
+注意: Paper はパスに `+` や `!` を含むディレクトリで起動できないため、このワークスペース（`U+26C4`）では `lobby` のローカル起動ができない。デプロイ先の `/srv/enderpin` は問題なし。
 
 ## ゲーム内で設定するgamerule
 
 `doMobSpawning` は server.properties ではなくワールド内gameruleのため、初回参加後にopで実行:
 
 ```
-/gamerule doMobSpawning false    # creative-flat と lobby で実行
+/gamerule doMobSpawning false    # creative-flat（およびcalciteハブ）で実行
 ```
 
 ## デプロイ（Ansible）
@@ -55,18 +58,33 @@ enderpin run --target client --connect <プロキシのアドレス>:25575
 `deploy/ansible/` に enderpin 公式テンプレートを配置済み。単一ホスト構成（バックエンドは loopback、プロキシはVPNインターフェースにバインド）。
 
 ```sh
-# 1. inventory.yml の REPLACE_WITH_* を埋める（SSHユーザー・ホスト・LinuxバイナリのSHA-256）
-# 2. bin/ に enderpin v0.4.3 の linux-arm64 バイナリを配置し SHA-256 を inventory に記入
-# 3. EULA同意済みなら enderpin_accept_eula: true にする
 python3 -m venv .venv && .venv/bin/pip install -r deploy/ansible/requirements.txt
 cd deploy/ansible
 ../../.venv/bin/ansible-playbook -i inventory.yml deploy.yml \
   --ask-vault-pass -e @vault.yml -e "enderpin_revision=$(git rev-parse HEAD)"
 ```
 
-- `vault.yml` は ansible-vault で暗号化済み（forwarding secret を格納）。パスワードは別途共有
-- デプロイは `files/` の予約キー（server-ip/server-port/online-mode 等、velocity.toml の bind/servers 等）を自動生成する。`files/` にこれらを書かないこと（デプロイが拒否する）
+- `vault.yml` は ansible-vault で暗号化済み（forwarding secret を格納）
+- デプロイは `files/` の予約キー（server-ip/server-port/online-mode 等、velocity.toml の bind/servers 等）を自動生成する。`files/` にこれらを書かないこと
+- `enderpin_root`（`/srv/enderpin`）は事前に `root:root` モード `0711` で作成すること（プレイブックが暗黙作成すると最初 のインスタンスユーザー所有・0700 になり他インスタンスから traverse できなくなる）
+- SELinux Enforcing のホストではデプロイ後に `semanage fcontext -a -t usr_t "/srv/enderpin(/.*)?" && restorecon -Rv /srv/enderpin` が必要
 
-## プレイヤーの接続経路（要設計）
+## プレイヤーの接続経路
 
-プロキシは VPN インターフェース `10.77.0.3:25575` にバインドするが、VPNゲートウェイ（161.33.14.67）は FORWARD policy drop でVPNクライアント同士の直接通信を遮断している。既存calciteサーバーは Caddy（mc.aomona.com:443 → WSS → 10.77.0.3:25565）経由でのみ到達可能。本ネットワークへの接続経路（Caddy追加・ゲートウェイの転送開放・公開ポートなど）は別途決定が必要。
+- **calciteハブ（WSS）**: ゲートウェイのCaddyに追加するサイトブロック＋DNSレコードが必要。Caddy側設定例:
+  ```
+  mc2.aomona.com {
+      tls { issuer acme { disable_http_challenge } }
+      reverse_proxy 10.77.0.3:25580 {
+          header_up X-Forwarded-Proto https
+          header_up X-MonaLauncher-Wss-Token {$MONA_WSS_TOKEN_2}
+      }
+  }
+  ```
+  トークンはホストの `/etc/mc-wss-server-2.env`（`MONA_WSS_TOKEN`）とゲートウェイのCaddy環境変数で一致させること。ゲートウェイからの疎通は検証済み（正しいトークン＋`X-Forwarded-Proto: https` で 101、誤トークンで 403）
+- **Velocityネットワーク（25575）**: 標準MCプロトコルのためCaddy（HTTP/WSS）では中継できない。VPNクライアント同士の直接通信はゲートウェイのFORWARD policy dropで遮断されているため、経路設計（ゲートウェイの転送開放・TCPリレー・公開ポートなど）が別途必要
+
+## 既知の問題
+
+- **calcite2 は停止時にSIGSEGV**（終了コード101）する。ワールド保存はクラッシュ前に完了するためデータは安全だが、monalauncher-wsプラグイン（12/13ビルド）とcalcite nightly-2026-12-20のABI不整合の可能性。クラッシュレポートはホストの `/opt/mc-server-2/crash-reports/`
+- superflatワールドは `generator-settings` に明示的なプリセットJSONが必要（空 `{}` だと `No key layers` エラーで void ワールドになる）。`creative-flat`/`lobby` の `files/server.properties` に classic_flat 相当のJSONを設定済み
