@@ -8,7 +8,7 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 
 | サービス | ターゲット | Listen | 用途 |
 | --- | --- | --- | --- |
-| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `10.77.0.3:25575` | 入り口。online-mode=true、modern forwarding、`try=[survival]` |
+| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `0.0.0.0:25575`（公開＋VPN） | 入り口。online-mode=true、modern forwarding、`try=[survival]` |
 | `enderpin-survival` | `survival` (Fabric) | `127.0.0.1:25572` | サバイバル（シード固定） |
 | `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし・peaceful） |
 | `enderpin-creative_seed` | `creative-seed` (Fabric) | `127.0.0.1:25574` | クリエイティブ（survivalと同一シード） |
@@ -17,7 +17,8 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 - **シード値**: `1437543890183167021`（survival と creative-seed で共通）
 - Velocity の `[servers]` 名: `survival` / `creative_flat` / `creative_seed`
 - ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
-- firewalld の rich rule でゲートウェイ `10.77.0.1` から `25565`（既存）・`25575`（Velocity）のみ許可
+- firewalld: public ゾーンで `25575/tcp` を開放。既存calcite用に rich rule `10.77.0.1 → 25565` を維持
+- OCI セキュリティリスト（Default Security List for mona）に TCP 25575 from 0.0.0.0/0 を追加済み（OCI CLIで適用）
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
 - ロビーを足す時: `lobby`（Paper build 79）インスタンスを inventory に追加（`127.0.0.1:25571` 推奨）し `enderpin_backends` と `enderpin_try` を更新して再デプロイ
 
@@ -47,11 +48,13 @@ enderpin run --target client --connect <プロキシのアドレス>:25575
 
 ## ゲーム内で設定するgamerule
 
-`doMobSpawning` は server.properties ではなくワールド内gameruleのため、初回参加後にopで実行:
+モブスポーン抑制はgameruleで設定済み（**26.4.1ではgamerule IDがsnake_case化**しており、旧 `doMobSpawning` は `spawn_mobs` に改名）:
 
 ```
-/gamerule doMobSpawning false    # creative-flat で実行
+gamerule spawn_mobs false    # creative-flat に設定済み・level.datに保存済み
 ```
+
+構造物なしは `generate-structures=false`（ワールド生成設定。gameruleには構造物生成の項目はない）で対応済み。creative-seed にも同じgameruleを適用する場合は同様に `gamerule spawn_mobs false` を実行
 
 ## デプロイ（Ansible）
 
@@ -70,13 +73,13 @@ cd deploy/ansible
 - SELinux Enforcing のホストではデプロイ後に `semanage fcontext -a -t usr_t "/srv/enderpin(/.*)?" && restorecon -Rv /srv/enderpin` が必要
 - インスタンス名は `[a-z][a-z0-9_]{0,23}`（ハイフン不可。manifestのターゲット名とは別）
 
-## プレイヤーの接続経路（未解決の設計事項）
+## プレイヤーの接続経路（解決済み）
 
-Velocity は `10.77.0.3:25575` にバインド済みで、ゲートウェイ `10.77.0.1` からの疎通は検証済み（TCP接続確立を確認）。ただし**プレイヤーが実際に接続できる経路は未設計**:
+Velocity は `0.0.0.0:25575` にバインドされ、**公開アクセス可能**。このMacから `129.225.132.162:25575` へのTCP疎通を検証済み。プレイヤーは標準MCクライアントで `129.225.132.162:25575` に接続して `survival` にスポーンし、`/server creative_flat` 等でサーバー間を移動する。
 
-- ゲートウェイの FORWARD は policy drop で、VPNクライアント同士の直接通信（プレイヤーPC → `10.77.0.3:25575`）は遮断される
-- クライアント側firewalldもゲートウェイ `10.77.0.1` からのみ許可（既存 `25565` ルールに倣った rich rule）
-- 選択肢: (a) ゲートウェイでVPNクライアント間フォワーディングを開放＋クライアント側firewalldをVPNサブネットに widen、(b) ゲートウェイ公開IPでTCPリレー、(c) Velocityを公開バインド＋OCIセキュリティリスト＋firewalldポート開放
+- OCI: セキュリティリストに TCP 25575（0.0.0.0/0）を追加済み
+- ホスト: firewalld public ゾーンに 25575/tcp を開放済み
+- VPN経由（`10.77.0.3:25575`）でも到達可能
 
 ## 既知の問題・メモ
 
