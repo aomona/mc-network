@@ -22,8 +22,8 @@ all:
     enderpin_backends:
       lobby: 127.0.0.1:25571
       survival: 127.0.0.1:25572
-      creative-flat: 127.0.0.1:25573
-      creative-seed: 127.0.0.1:25574
+      creative_flat: 127.0.0.1:25573
+      creative_seed: 127.0.0.1:25574
     enderpin_try: [lobby]
   children:
     minecraft:
@@ -49,13 +49,13 @@ all:
               address: 127.0.0.1
               port: 25572
               integration: velocity
-            - name: creative-flat
+            - name: creative_flat
               workspace: .
               target: creative-flat
               address: 127.0.0.1
               port: 25573
               integration: velocity
-            - name: creative-seed
+            - name: creative_seed
               workspace: .
               target: creative-seed
               address: 127.0.0.1
