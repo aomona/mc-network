@@ -4,60 +4,60 @@ all:
       ansible_connection: local
       ansible_python_interpreter: "{{ ansible_playbook_python }}"
   vars:
-    ansible_user: REPLACE_WITH_SSH_USER
+    ansible_user: opc
     enderpin_root: /srv/enderpin
-    # Pinned controller-side binaries (this Mac). Place the v0.4.3 release
-    # binaries under ./bin/ and fill in the SHA-256 of the Linux binary.
+    # Pinned controller-side binaries (this Mac), enderpin v0.4.3 release assets.
     enderpin_inspector: /Users/aobahibino/Developer/U+26C4/bin/enderpin-darwin-arm64
     enderpin_inspector_version: "0.4.3"
     enderpin_inspector_sha256: 540b1e8bf26bc7c59afb0d0c2638b4b07a43d2d96f062d5c9371636bea6966b4
-    enderpin_binary: /Users/aobahibino/Developer/U+26C4/bin/enderpin-linux-x64
+    enderpin_binary: /Users/aobahibino/Developer/U+26C4/bin/enderpin-linux-arm64
     enderpin_binary_version: "0.4.3"
-    enderpin_binary_sha256: REPLACE_WITH_LINUX_BINARY_SHA256
-    # Set true only after reviewing https://aka.ms/MinecraftEULA
-    enderpin_accept_eula: false
-    # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1
+    enderpin_binary_sha256: 3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282
+    # EULA reviewed and accepted by the operator on 2026-12-20.
+    enderpin_accept_eula: true
+    # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1.
+    # The proxy itself binds to the VPN interface address for VPN-only access.
     enderpin_proxy_address: 127.0.0.1
     enderpin_backend_interface: lo
     enderpin_backends:
-      lobby: 127.0.0.1:25566
-      survival: 127.0.0.1:25567
-      creative-flat: 127.0.0.1:25568
-      creative-seed: 127.0.0.1:25569
+      lobby: 127.0.0.1:25571
+      survival: 127.0.0.1:25572
+      creative-flat: 127.0.0.1:25573
+      creative-seed: 127.0.0.1:25574
     enderpin_try: [lobby]
   children:
     minecraft:
       hosts:
         mc1:
-          ansible_host: REPLACE_WITH_HOST_IP_OR_DNS
+          ansible_host: 129.225.132.162
           enderpin_instances:
             - name: proxy
               workspace: .
               target: proxy
-              address: 0.0.0.0
-              port: 25565
+              address: 10.77.0.3
+              port: 25575
               integration: velocity
             - name: lobby
               workspace: .
               target: lobby
               address: 127.0.0.1
-              port: 25566
+              port: 25571
               integration: velocity
             - name: survival
               workspace: .
               target: survival
               address: 127.0.0.1
-              port: 25567
+              port: 25572
               integration: velocity
             - name: creative-flat
               workspace: .
               target: creative-flat
               address: 127.0.0.1
-              port: 25568
+              port: 25573
               integration: velocity
             - name: creative-seed
               workspace: .
               target: creative-seed
               address: 127.0.0.1
-              port: 25569
+              port: 25574
               integration: velocity
