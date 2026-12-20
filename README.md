@@ -2,24 +2,24 @@
 
 Minecraft Java Edition **26.4.1** のマルチサーバーネットワークを [enderpin](https://github.com/aomona/enderpin) で管理するワークスペース。
 
-SMP とクリエイティブを掛け合わせた構成: Velocity プロキシ / サバイバル（Fabric）/ クリエイティブ2種（Fabric）、加えてこのMac用のFabricクライアント。Paperロビー（`lobby` ターゲット）はmanifestに定義済みだが、初期デプロイではcalciteハブに役割を譲って未デプロイ（inventoryに1エントリ追加すればデプロイ可能）。
+Velocity プロキシの背後にゲームサーバーを並べる構成: サバイバル（Fabric）/ クリエイティブ2種（Fabric）。ロビーはVelocityのバックエンドとして後から追加する設計（`lobby` ターゲットはmanifestに定義済み・未デプロイ）。このMac用のFabricクライアントも同居。
 
 ## デプロイ済み構成（opc@129.225.132.162 / Oracle Linux 9 aarch64）
 
 | サービス | ターゲット | Listen | 用途 |
 | --- | --- | --- | --- |
-| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `10.77.0.3:25575` | 入り口。online-mode=true、modern forwarding |
+| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `10.77.0.3:25575` | 入り口。online-mode=true、modern forwarding、`try=[survival]` |
 | `enderpin-survival` | `survival` (Fabric) | `127.0.0.1:25572` | サバイバル（シード固定） |
-| `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし） |
+| `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし・peaceful） |
 | `enderpin-creative_seed` | `creative-seed` (Fabric) | `127.0.0.1:25574` | クリエイティブ（survivalと同一シード） |
-| `mc-wss-server-2` | calcite nightly-2026-12-20 | WS `10.77.0.3:25580` / TCP `127.0.0.1:25581` | MonaLauncher WSSハブ（superflat・creative） |
-| `mc-wss-server`（既存） | calcite 26.4 | WS `10.77.0.3:25565` / TCP `127.0.0.1:25566` | 既存サーバー（無変更で稼働継続） |
+| `mc-wss-server`（既存） | calcite 26.4 WSS | `10.77.0.3:25565` | 既存サーバー（無変更で稼働継続） |
 
 - **シード値**: `1437543890183167021`（survival と creative-seed で共通）
-- Velocity の `[servers]` 名は `survival` / `creative_flat` / `creative_seed`、`try = ["survival"]`
+- Velocity の `[servers]` 名: `survival` / `creative_flat` / `creative_seed`
 - ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
-- firewalld の rich rule でゲートウェイ `10.77.0.1` から `25565`（既存）・`25575`・`25580` のみ許可（10月時点の既存ルールに倣って追加）
+- firewalld の rich rule でゲートウェイ `10.77.0.1` から `25565`（既存）・`25575`（Velocity）のみ許可
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
+- ロビーを足す時: `lobby`（Paper build 79）インスタンスを inventory に追加（`127.0.0.1:25571` 推奨）し `enderpin_backends` と `enderpin_try` を更新して再デプロイ
 
 ## MOD構成
 
@@ -50,7 +50,7 @@ enderpin run --target client --connect <プロキシのアドレス>:25575
 `doMobSpawning` は server.properties ではなくワールド内gameruleのため、初回参加後にopで実行:
 
 ```
-/gamerule doMobSpawning false    # creative-flat（およびcalciteハブ）で実行
+/gamerule doMobSpawning false    # creative-flat で実行
 ```
 
 ## デプロイ（Ansible）
@@ -66,25 +66,19 @@ cd deploy/ansible
 
 - `vault.yml` は ansible-vault で暗号化済み（forwarding secret を格納）
 - デプロイは `files/` の予約キー（server-ip/server-port/online-mode 等、velocity.toml の bind/servers 等）を自動生成する。`files/` にこれらを書かないこと
-- `enderpin_root`（`/srv/enderpin`）は事前に `root:root` モード `0711` で作成すること（プレイブックが暗黙作成すると最初 のインスタンスユーザー所有・0700 になり他インスタンスから traverse できなくなる）
+- `enderpin_root`（`/srv/enderpin`）は事前に `root:root` モード `0711` で作成すること（プレイブックが暗黙作成すると最初のインスタンスユーザー所有・0700 になり他インスタンスから traverse できなくなる）
 - SELinux Enforcing のホストではデプロイ後に `semanage fcontext -a -t usr_t "/srv/enderpin(/.*)?" && restorecon -Rv /srv/enderpin` が必要
+- インスタンス名は `[a-z][a-z0-9_]{0,23}`（ハイフン不可。manifestのターゲット名とは別）
 
-## プレイヤーの接続経路
+## プレイヤーの接続経路（未解決の設計事項）
 
-- **calciteハブ（WSS）**: ゲートウェイのCaddyに追加するサイトブロック＋DNSレコードが必要。Caddy側設定例:
-  ```
-  mc2.aomona.com {
-      tls { issuer acme { disable_http_challenge } }
-      reverse_proxy 10.77.0.3:25580 {
-          header_up X-Forwarded-Proto https
-          header_up X-MonaLauncher-Wss-Token {$MONA_WSS_TOKEN_2}
-      }
-  }
-  ```
-  トークンはホストの `/etc/mc-wss-server-2.env`（`MONA_WSS_TOKEN`）とゲートウェイのCaddy環境変数で一致させること。ゲートウェイからの疎通は検証済み（正しいトークン＋`X-Forwarded-Proto: https` で 101、誤トークンで 403）
-- **Velocityネットワーク（25575）**: 標準MCプロトコルのためCaddy（HTTP/WSS）では中継できない。VPNクライアント同士の直接通信はゲートウェイのFORWARD policy dropで遮断されているため、経路設計（ゲートウェイの転送開放・TCPリレー・公開ポートなど）が別途必要
+Velocity は `10.77.0.3:25575` にバインド済みで、ゲートウェイ `10.77.0.1` からの疎通は検証済み（TCP接続確立を確認）。ただし**プレイヤーが実際に接続できる経路は未設計**:
 
-## 既知の問題
+- ゲートウェイの FORWARD は policy drop で、VPNクライアント同士の直接通信（プレイヤーPC → `10.77.0.3:25575`）は遮断される
+- クライアント側firewalldもゲートウェイ `10.77.0.1` からのみ許可（既存 `25565` ルールに倣った rich rule）
+- 選択肢: (a) ゲートウェイでVPNクライアント間フォワーディングを開放＋クライアント側firewalldをVPNサブネットに widen、(b) ゲートウェイ公開IPでTCPリレー、(c) Velocityを公開バインド＋OCIセキュリティリスト＋firewalldポート開放
 
-- **calcite2 は停止時にSIGSEGV**（終了コード101）する。ワールド保存はクラッシュ前に完了するためデータは安全だが、monalauncher-wsプラグイン（12/13ビルド）とcalcite nightly-2026-12-20のABI不整合の可能性。クラッシュレポートはホストの `/opt/mc-server-2/crash-reports/`
-- superflatワールドは `generator-settings` に明示的なプリセットJSONが必要（空 `{}` だと `No key layers` エラーで void ワールドになる）。`creative-flat`/`lobby` の `files/server.properties` に classic_flat 相当のJSONを設定済み
+## 既知の問題・メモ
+
+- superflatワールドは `generator-settings` に明示的なプリセットJSONが必要（空 `{}` だと `No key layers` エラーでvoidワールドになる）。`creative-flat`/`lobby` の `files/server.properties` に classic_flat 相当のJSONを設定済み
+- 以前試作したcalcite製WSSハブは「Velocity経由でないと意味がない」ため削除済み（`/opt/mc-server-2`・`mcserver2`ユーザー・25580のfirewalldルールも除去済み）
