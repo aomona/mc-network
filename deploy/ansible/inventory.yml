@@ -20,11 +20,10 @@ all:
     enderpin_proxy_address: 127.0.0.1
     enderpin_backend_interface: lo
     enderpin_backends:
-      lobby: 127.0.0.1:25571
       survival: 127.0.0.1:25572
       creative_flat: 127.0.0.1:25573
       creative_seed: 127.0.0.1:25574
-    enderpin_try: [lobby]
+    enderpin_try: [survival]
   children:
     minecraft:
       hosts:
@@ -36,12 +35,6 @@ all:
               target: proxy
               address: 10.77.0.3
               port: 25575
-              integration: velocity
-            - name: lobby
-              workspace: .
-              target: lobby
-              address: 127.0.0.1
-              port: 25571
               integration: velocity
             - name: survival
               workspace: .
