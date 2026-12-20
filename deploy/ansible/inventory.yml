@@ -16,7 +16,7 @@ all:
     # EULA reviewed and accepted by the operator on 2026-12-20.
     enderpin_accept_eula: true
     # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1.
-    # The proxy itself binds to the VPN interface address for VPN-only access.
+    # The proxy binds all interfaces: public (OCI NAT) and VPN.
     enderpin_proxy_address: 127.0.0.1
     enderpin_backend_interface: lo
     enderpin_backends:
@@ -33,7 +33,7 @@ all:
             - name: proxy
               workspace: .
               target: proxy
-              address: 10.77.0.3
+              address: 0.0.0.0
               port: 25575
               integration: velocity
             - name: survival
