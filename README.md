@@ -75,11 +75,24 @@ cd deploy/ansible
 
 ## プレイヤーの接続経路（解決済み）
 
-Velocity は `0.0.0.0:25575` にバインドされ、**公開アクセス可能**。このMacから `129.225.132.162:25575` へのTCP疎通を検証済み。プレイヤーは標準MCクライアントで `129.225.132.162:25575` に接続して `survival` にスポーンし、`/server creative_flat` 等でサーバー間を移動する。
+Velocity は `0.0.0.0:25575` にバインドされ、**公開アクセス可能**。このMacから `129.225.132.162:25575` へのTCP疎通を検証済み。プレイヤーは標準MCクライアントで接続して `survival` にスポーンし、`/server creative_flat` 等でサーバー間を移動する。
 
 - OCI: セキュリティリストに TCP 25575（0.0.0.0/0）を追加済み
 - ホスト: firewalld public ゾーンに 25575/tcp を開放済み
 - VPN経由（`10.77.0.3:25575`）でも到達可能
+
+### 接続アドレス（⛄サブドメイン）
+
+DNSは **aomona.me**（Cloudflare）に設定済み：
+
+- A `xn--58h.aomona.me`（⛄のpunycode）→ `129.225.132.162`
+- SRV `_minecraft._tcp.xn--58h.aomona.me` → `0 0 25575 xn--58h.aomona.me`
+
+**クライアントに入力するアドレスは `xn--58h.aomona.me` が確実**（SRVレコードが自動的にポート25575へ誘導。Java実験で疎通確認済み）。
+
+絵文字そのままの `⛄.aomona.me` は注意が必要：JavaのJNDIは非ASCIIラベルのSRV参照を `InvalidNameException` で拒否するため、デフォルトポート25565へフォールバックして接続失敗になる。回避策：
+- `⛄.aomona.me:25575` とポートを明記する（SRV参照をスキップ。macOSのgetaddrinfoがIDN変換するのでMacでは接続可）
+- またはVelocityを25565でもlistenさせる（要firewalld/OCI開放。Linux/glibcはIDN変換しないため他OSでは絵文字A参照自体が失敗する可能性あり）
 
 ## 既知の問題・メモ
 
