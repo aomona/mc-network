@@ -1,0 +1,4 @@
+name: SnowLobby
+version: '1.0.0'
+main: me.aomona.lobby.SnowLobby
+api-version: '26.4.1'

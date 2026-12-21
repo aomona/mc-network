@@ -25,16 +25,23 @@ all:
     enderpin_proxy_address: 127.0.0.1
     enderpin_backend_interface: lo
     enderpin_backends:
+      lobby: 127.0.0.1:25571
       survival: 127.0.0.1:25572
       creative_flat: 127.0.0.1:25573
       creative_seed: 127.0.0.1:25574
-    enderpin_try: [survival]
+    enderpin_try: [lobby, survival]
   children:
     minecraft:
       hosts:
         mc1:
           ansible_host: 129.225.132.162
           enderpin_instances:
+            - name: lobby
+              workspace: .
+              target: lobby
+              address: 127.0.0.1
+              port: 25571
+              integration: velocity
             - name: proxy
               workspace: .
               target: proxy

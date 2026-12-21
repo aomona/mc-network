@@ -60,7 +60,7 @@ def workspace(source_root, relative, target, inspector, integration="none"):
         result = subprocess.run([str(inspector), "-C", str(path), "config", "show", "--resolved",
                                  "--target", target, "--json"], capture_output=True, text=True, timeout=60,
                                 env={key: value for key, value in os.environ.items()
-                                     if key not in {"ENDERPIN_INVENTORY", "ENDERPIN_VAULT", "ENDERPIN_VAULT_PASSWORD"}})
+                                     if key not in {"DISCORD_BOT_TOKEN", "ENDERPIN_INVENTORY", "ENDERPIN_VAULT", "ENDERPIN_VAULT_PASSWORD"}})
         if result.returncode:
             failure = json.loads(result.stderr)
             if failure.get("schema_version") == 1 and failure.get("error", {}).get("code") == "unknown_target":

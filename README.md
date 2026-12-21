@@ -2,13 +2,14 @@
 
 Minecraft Java Edition **26.4.1** のマルチサーバーネットワークを [enderpin](https://github.com/aomona/enderpin) で管理するワークスペース。
 
-Velocity プロキシの背後にゲームサーバーを並べる構成: サバイバル（Fabric）/ クリエイティブ2種（Fabric）。ロビーはVelocityのバックエンドとして後から追加する設計（`lobby` ターゲットはmanifestに定義済み・未デプロイ）。このMac用のFabricクライアントも同居。
+Velocity プロキシの背後にゲームサーバーを並べる構成: サバイバル（Fabric）/ クリエイティブ2種（Fabric）。入口はPaperの雪の広場。このMac用のFabricクライアントも同居。
 
 ## デプロイ済み構成（opc@129.225.132.162 / Oracle Linux 9 aarch64）
 
 | サービス | ターゲット | Listen | 用途 |
 | --- | --- | --- | --- |
-| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `0.0.0.0:25575`（公開＋VPN） | 入り口。online-mode=true、modern forwarding、`try=[survival]` |
+| `enderpin-proxy` | `proxy` (Velocity 4.4.1) | `0.0.0.0:25575`（公開＋VPN） | 入り口。online-mode=true、modern forwarding、`try=[lobby, survival]` |
+| `enderpin-lobby` | `lobby` (Paper build 79) | `127.0.0.1:25571` | 雪の広場（Adventure） |
 | `enderpin-survival` | `survival` (Fabric) | `127.0.0.1:25572` | サバイバル（シード固定） |
 | `enderpin-creative_flat` | `creative-flat` (Fabric) | `127.0.0.1:25573` | クリエイティブ（superflat・構造物なし・Mobスポーンなし〈gamerule〉） |
 | `enderpin-creative_seed` | `creative-seed` (Fabric) | `127.0.0.1:25574` | クリエイティブ（survivalと同一シード） |
@@ -16,11 +17,30 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 
 - **シード値**: `1437543890183167021`（survival と creative-seed で共通）
 - Velocity の `[servers]` 名: `survival` / `creative_flat` / `creative_seed`
-- ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
+- ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / lobby 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
 - firewalld: public ゾーンで `25575/tcp` を開放。既存calcite用に rich rule `10.77.0.1 → 25565` を維持
 - OCI セキュリティリスト（Default Security List for mona）に TCP 25575 from 0.0.0.0/0 を追加済み（OCI CLIで適用）
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
-- ロビーを足す時: `lobby`（Paper build 79）インスタンスを inventory に追加（`127.0.0.1:25571` 推奨）し `enderpin_backends` と `enderpin_try` を更新して再デプロイ
+
+## 雪の広場とDiscord連携
+
+初回接続時に表示された5桁の番号を、指定Discordサーバーで `/whitelist code:12345` のように入力して再接続する。番号は発行から5分有効で、再試行は30秒ごと。1人1アカウント。Discordメンバー全員が登録可能。登録後はDiscord脱退時にも自動解除されない。解除はプロキシ停止中に `proxy/run/plugins/aomonabridge/links.properties` の該当Discord IDの行を削除して再起動する。
+
+| コマンド | 移動先 |
+|---|---|
+| `/hub`、`/lobby` | 雪の広場 |
+| `/s1` | 正面の緑のゲート、Survival |
+| `/c1` | 左の水色のゲート、Creative Flat |
+| `/c2` | 右の紫のゲート、Creative Seed |
+
+通常チャットは全サーバーとDiscordの指定チャンネル間で共有される。同じサーバー内は元のチャットを使う。DiscordのBot・Webhook・添付のみの投稿は転送しない。Discord側の投稿は500文字まで。発言はバックエンド側でのフィルタリング前にVelocityが受け取る。
+
+### 管理者向け
+
+- `proxy/files/plugins/aomonabridge/discord.properties` にguildとchannelを指定。Botを `bot` と `applications.commands` で招待し、Message Content Intent、チャンネルの閲覧・メッセージ送信を許可する。管理者権限は不要。
+- GitHub ActionsのRepository secret `DISCORD_BOT_TOKEN` にBotトークンを設定する。ローテーション時は `ENDERPIN_SECRET_REVISION` も更新し、手動実行。Ansibleがプロキシにのみ権限0600で配布する。ローカル手動デプロイ時も同名の環境変数を設定する。
+- `SnowLobby` は専用ワールド `snow_plaza` の中央を起動時に再構築する。手動建築用ワールドには使用しない。
+- Java 25、Gradle 9とローカルのVelocity・Paperキャッシュを用意して `./build-plugins.sh` でテストとJAR作成を行う。ソースと更新した両JARを一緒にコミットする。
 
 ## MOD構成
 
@@ -87,7 +107,7 @@ cd deploy/ansible
 
 ## プレイヤーの接続経路（解決済み）
 
-Velocity は `0.0.0.0:25575` にバインドされ、**公開アクセス可能**。このMacから `129.225.132.162:25575` へのTCP疎通を検証済み。プレイヤーは標準MCクライアントで接続して `survival` にスポーンし、`/server creative_flat` 等でサーバー間を移動する。
+Velocity は `0.0.0.0:25575` にバインドされ、**公開アクセス可能**。このMacから `129.225.132.162:25575` へのTCP疎通を検証済み。プレイヤーは初回登録後に `lobby` へ接続する。ロビーが利用できない場合は `survival` を試す。
 
 - OCI: セキュリティリストに TCP 25575（0.0.0.0/0）を追加済み
 - ホスト: firewalld public ゾーンに 25575/tcp を開放済み
@@ -108,5 +128,5 @@ DNSは **aomona.me**（Cloudflare）に設定済み：
 
 ## 既知の問題・メモ
 
-- superflatワールドは `generator-settings` に明示的なプリセットJSONが必要（空 `{}` だと `No key layers` エラーでvoidワールドになる）。`creative-flat`/`lobby` の `files/server.properties` に classic_flat 相当のJSONを設定済み
+- superflatワールドは `generator-settings` に明示的なプリセットJSONが必要（空 `{}` だと `No key layers` エラーでvoidワールドになる）。`creative-flat` は classic_flat、`lobby` は雪原用のレイヤーを指定
 - 以前試作したcalcite製WSSハブは「Velocity経由でないと意味がない」ため削除済み（`/opt/mc-server-2`・`mcserver2`ユーザー・25580のfirewalldルールも除去済み）

@@ -1,0 +1,108 @@
+package me.aomona.bridge;
+
+import com.google.inject.Inject;
+import com.velocitypowered.api.command.SimpleCommand;
+import com.velocitypowered.api.event.*;
+import com.velocitypowered.api.event.connection.LoginEvent;
+import com.velocitypowered.api.event.player.PlayerChatEvent;
+import com.velocitypowered.api.event.proxy.*;
+import com.velocitypowered.api.plugin.annotation.DataDirectory;
+import com.velocitypowered.api.proxy.*;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.slf4j.Logger;
+import java.nio.file.*;
+import java.time.Clock;
+import java.util.*;
+
+public final class Bridge {
+    private final ProxyServer proxy;
+    private final Logger log;
+    private final Path dir;
+    private volatile Links links;
+    private volatile Discord discord;
+
+    @Inject public Bridge(ProxyServer proxy, Logger log, @DataDirectory Path dir) {
+        this.proxy = proxy;
+        this.log = log;
+        this.dir = dir;
+    }
+
+    static String destination(String alias, boolean lobby) {
+        return switch (alias.toLowerCase(Locale.ROOT)) {
+            case "s1" -> "survival";
+            case "c1" -> "creative_flat";
+            case "c2" -> "creative_seed";
+            case "hub", "lobby" -> lobby ? "lobby" : "survival";
+            default -> throw new IllegalArgumentException();
+        };
+    }
+
+    @Subscribe public void start(ProxyInitializeEvent event) {
+        var manager = proxy.getCommandManager();
+        SimpleCommand move = invocation -> {
+            if (!(invocation.source() instanceof Player player)) return;
+            String name = destination(invocation.alias(), proxy.getServer("lobby").isPresent());
+            proxy.getServer(name).ifPresentOrElse(target -> {
+                if (player.getCurrentServer().map(c -> c.getServer().equals(target)).orElse(false))
+                    player.sendMessage(Component.text("すでに " + name + " にいます。"));
+                else player.createConnectionRequest(target).connectWithIndication();
+            }, () -> player.sendMessage(Component.text("移動先が未設定です。")));
+        };
+        manager.register(manager.metaBuilder("s1").aliases("c1","c2","hub","lobby").plugin(this).build(), move);
+        try {
+            Files.createDirectories(dir);
+            Properties settings = new Properties();
+            try (var in = Files.newInputStream(dir.resolve("discord.properties"))) { settings.load(in); }
+            settings.setProperty("token", Files.readString(dir.resolve("token")).strip());
+            Links store = new Links(dir.resolve("links.properties"), Clock.systemUTC());
+            discord = new Discord(settings, store, this::fromDiscord, log);
+            links = store;
+            log.info("AomonaBridge initialized");
+        } catch (Exception e) {
+            log.error("Check discord.properties, token and links.properties. Login blocked ({})", e.getClass().getSimpleName());
+        }
+    }
+
+    @Subscribe public void login(LoginEvent event) {
+        if (!event.getResult().isAllowed()) return;
+        var player = event.getPlayer();
+        var store = links;
+        if (store != null && player.isOnlineMode() && store.allowed(player.getUniqueId())) return;
+        String code = store != null && player.isOnlineMode() && discord.ready()
+            ? store.issue(player.getUniqueId()) : null;
+        String text = code == null ? "認証を利用できません。しばらくしてから再接続してください。"
+            : "Discordで次のコマンドを実行して再接続してください。\n/whitelist code:" + code
+              + "\n発行から5分間有効です。コードは他の人に教えないでください。";
+        event.setResult(ResultedEvent.ComponentResult.denied(Component.text(text)));
+    }
+
+    static String clean(String text) {
+        return text.replaceAll("[\\p{Cc}\\p{Zl}\\p{Zp}§]", " ").strip();
+    }
+
+    private void fromDiscord(String name, String message) {
+        Component line = Component.text("[Discord] ", NamedTextColor.BLUE)
+            .append(Component.text("<" + clean(name) + "> " + clean(message), NamedTextColor.WHITE));
+        for (var player : proxy.getAllPlayers()) player.sendMessage(line);
+    }
+
+    @Subscribe(order = PostOrder.LAST) public void chat(PlayerChatEvent event) {
+        if (!event.getResult().isAllowed()) return;
+        var player = event.getPlayer();
+        player.getCurrentServer().ifPresent(origin -> {
+            String server = origin.getServerInfo().getName();
+            String body = "<" + player.getUsername() + "> " + clean(event.getResult().getMessage().orElse(event.getMessage()));
+            Component line = Component.text("[" + server + "] ", NamedTextColor.AQUA)
+                .append(Component.text(body, NamedTextColor.WHITE));
+            for (var other : proxy.getAllPlayers())
+                if (other.getCurrentServer().map(c -> !c.getServer().equals(origin.getServer())).orElse(false))
+                    other.sendMessage(line);
+            if (discord != null) discord.send("[" + server + "] " + body);
+        });
+    }
+
+    @Subscribe public void stop(ProxyShutdownEvent event) {
+        if (discord != null) discord.close();
+    }
+}

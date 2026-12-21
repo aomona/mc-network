@@ -147,9 +147,12 @@ jobs:
           "$RUNNER_TEMP/enderpin-ansible/bin/pip" install -r deploy/ansible/requirements.txt
       - name: Apply exactly the reviewed inputs
         env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           ENDERPIN_VAULT: ${{ secrets.ENDERPIN_VAULT }}
           ENDERPIN_VAULT_PASSWORD: ${{ secrets.ENDERPIN_VAULT_PASSWORD }}
         run: |
+          test -n "$DISCORD_BOT_TOKEN" || { echo "Missing DISCORD_BOT_TOKEN"; exit 1; }
+          python3 deploy/check_discord.py
           "$RUNNER_TEMP/enderpin-ansible/bin/python" -B deploy/cd.py apply \
             --manifest "$RUNNER_TEMP/enderpin-review/manifest.json" \
             --previous "$ENDERPIN_STATE/last.json" --record "$ENDERPIN_STATE/last.json"

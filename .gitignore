@@ -3,3 +3,6 @@
 **/.enderpinignore
 .venv/
 bin/
+
+**/aomonabridge/token
+**/aomonabridge/links.properties

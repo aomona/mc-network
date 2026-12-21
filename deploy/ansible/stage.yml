@@ -117,6 +117,21 @@
     mode: '0600'
   when: instance.integration | default('none') == 'velocity' and source.runtime == 'velocity'
   no_log: true
+- name: Validate Discord credentials before cutover
+  ansible.builtin.assert:
+    that: lookup('ansible.builtin.env', 'DISCORD_BOT_TOKEN') | trim | length > 0
+    fail_msg: DISCORD_BOT_TOKEN is required
+  when: instance.name == 'proxy'
+- name: Stage Discord token for the proxy only
+  ansible.builtin.copy:
+    content: "{{ lookup('ansible.builtin.env', 'DISCORD_BOT_TOKEN') | trim }}"
+    dest: "{{ staged.path }}/{{ source.target }}/files/plugins/aomonabridge/token"
+    owner: "{{ instance_user }}"
+    group: "{{ instance_user }}"
+    mode: '0600'
+  when: instance.name == 'proxy'
+  no_log: true
+  diff: false
 - name: Render backend properties
   ansible.builtin.template:
     src: templates/server.properties.j2

@@ -1,0 +1,21 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+def velocity = files(providers.gradleProperty('velocityJar').get())
+dependencies {
+    compileOnly velocity
+    testImplementation velocity
+    implementation('net.dv8tion:JDA:6.8.0') {
+        exclude module: 'opus-java'
+        exclude module: 'slf4j-api'
+    }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test { useJUnitPlatform() }
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', '**/module-info.class'
+}
+dependencyLocking { lockAllConfigurations() }
