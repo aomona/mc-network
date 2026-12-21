@@ -44,6 +44,7 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 
 ## MOD構成
 
+- **creative-flat / creative-seed 限定**: [WorldEdit 7.4.7-beta-01](https://modrinth.com/plugin/worldedit/version/Fgorsc3u)（Fabric版）
 - **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, fabricproxy-lite（Velocity転送に必須）
 - **クライアント**: fabric-api, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）
 

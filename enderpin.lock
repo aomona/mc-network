@@ -322,7 +322,7 @@ incompatible = []
 optional = []
 
 [targets.creative-flat]
-fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -350,6 +350,29 @@ prerelease = false
 modrinth = "lithium"
 kind = "mod"
 prerelease = false
+
+[targets.creative-flat.requests.worldedit]
+modrinth = "worldedit"
+kind = "mod"
+version = "Fgorsc3u"
+prerelease = true
+
+[[targets.creative-flat.packages]]
+key = "modrinth:1u6JkXh5"
+name = "worldedit"
+kind = "mod"
+project = "1u6JkXh5"
+version = "Fgorsc3u"
+version_number = "7.4.7-beta-01"
+url = "https://cdn.modrinth.com/data/1u6JkXh5/versions/Fgorsc3u/worldedit-mod-7.4.7-beta-01.jar"
+filename = "worldedit-mod-7.4.7-beta-01.jar"
+sha512 = "f7c8faf714137169540b0df4e81c8fa4b2220e8836de57649e4b50e6d308534b809f79225bacbf98685d1ca15997d0309d2a82c8c11cc064a7e0e2968a61bd3e"
+size = 5188911
+default_sides = ["server"]
+roots = ["worldedit"]
+required = []
+incompatible = []
+optional = []
 
 [[targets.creative-flat.packages]]
 key = "modrinth:8dI2tmqs"
@@ -446,7 +469,7 @@ incompatible = []
 optional = []
 
 [targets.creative-seed]
-fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -474,6 +497,29 @@ prerelease = false
 modrinth = "lithium"
 kind = "mod"
 prerelease = false
+
+[targets.creative-seed.requests.worldedit]
+modrinth = "worldedit"
+kind = "mod"
+version = "Fgorsc3u"
+prerelease = true
+
+[[targets.creative-seed.packages]]
+key = "modrinth:1u6JkXh5"
+name = "worldedit"
+kind = "mod"
+project = "1u6JkXh5"
+version = "Fgorsc3u"
+version_number = "7.4.7-beta-01"
+url = "https://cdn.modrinth.com/data/1u6JkXh5/versions/Fgorsc3u/worldedit-mod-7.4.7-beta-01.jar"
+filename = "worldedit-mod-7.4.7-beta-01.jar"
+sha512 = "f7c8faf714137169540b0df4e81c8fa4b2220e8836de57649e4b50e6d308534b809f79225bacbf98685d1ca15997d0309d2a82c8c11cc064a7e0e2968a61bd3e"
+size = 5188911
+default_sides = ["server"]
+roots = ["worldedit"]
+required = []
+incompatible = []
+optional = []
 
 [[targets.creative-seed.packages]]
 key = "modrinth:8dI2tmqs"

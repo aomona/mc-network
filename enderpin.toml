@@ -24,6 +24,13 @@ kind = "mod"
 modrinth = "carpet"
 kind = "mod"
 
+# クリエイティブ専用（26.4.1対応のFabric版はベータ）
+[groups.creative.packages.worldedit]
+modrinth = "worldedit"
+kind = "mod"
+version = "Fgorsc3u"
+prerelease = true
+
 # クライアント（このMac）
 [groups.client.packages.fabric-api]
 modrinth = "fabric-api"
@@ -105,10 +112,12 @@ profile = "fabric-backend"
 
 [targets.creative-flat]
 profile = "fabric-backend"
+groups = ["backend", "creative"]
 memory_mib = 1024
 
 [targets.creative-seed]
 profile = "fabric-backend"
+groups = ["backend", "creative"]
 
 [targets.proxy]
 type = "proxy"
