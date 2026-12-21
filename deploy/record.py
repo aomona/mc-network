@@ -137,6 +137,25 @@ def difference(previous, current):
                                       fromfile="previous deployment", tofile="proposed deployment"))
 
 
+def effective(manifest):
+    """Deployment-relevant content with per-push provenance removed.
+
+    source_commit, the previous-manifest chain and an in-repo inventory
+    revision identify the push rather than the deployed configuration, so they
+    must not turn a documentation-only push into a rolling restart. The
+    effective inventory hash and every other field still capture real changes,
+    including secret rotation and pinned binary bumps.
+    """
+    value = {key: item for key, item in manifest.items()
+             if key not in {"source_commit", "previous_manifest_sha256"}}
+    if "configuration" in value:
+        configuration = dict(value["configuration"])
+        if "path" in configuration:
+            configuration.pop("revision", None)
+        value["configuration"] = configuration
+    return value
+
+
 def summary_markdown(previous, current):
     """Render a non-secret Markdown review summary for GitHub Step Summary / PRs."""
     lines = ["## Enderpin Deployment Plan", ""]
@@ -149,6 +168,8 @@ def summary_markdown(previous, current):
     if secrets.get("reference") and secrets.get("revision"):
         lines.append(f"- **Secrets**: `{secrets['reference']}` @ `{secrets['revision']}`")
     lines.append(f"- **Manage VPN**: `{'yes' if current.get('manage_vpn') else 'no'}`")
+    if previous is not None and effective(previous) == effective(current):
+        lines.append("- **Changes**: none since the last applied record; apply will be a no-op")
     lines.append("")
     old_hosts = (previous or {}).get("hosts", {})
     new_hosts = current.get("hosts", {})
@@ -221,6 +242,11 @@ def tracked_inputs(root, source):
         paths.extend(path for path in (workspace / scope).rglob("*") if path.is_file())
     if any(str(path.relative_to(root)) not in tracked for path in paths):
         raise ValueError("all deployed workspace inputs must be tracked; ignored local files cannot be reproduced")
+
+    # Record provenance without exposing native values or their individual digests.
+    scopes = [workspace / name for name in ("enderpin.toml", "enderpin.lock", *source["inputs"])]
+    return run(["git", "--literal-pathspecs", "log", "--first-parent", "-1", "--format=%H", "HEAD", "--",
+                *(str(path.relative_to(root)) for path in scopes)], cwd=root, text=True).strip()
 
 
 def frozen_inventory(resolved):

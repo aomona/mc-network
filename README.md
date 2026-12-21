@@ -77,12 +77,12 @@ cd deploy/ansible
 
 `main` への push で GitHub Actions が **plan → apply** を自動実行する（`.github/workflows/deploy.yml`、ランナーは GitHub-hosted `ubuntu-latest`）。`README.md` / `docs/**` / `client/**` / `.gitignore` の変更はデプロイをトリガーしない（`paths-ignore`）。Actions タブから `workflow_dispatch` で手動実行も可能。
 
-- 各 run はクリーンな ephemeral VM 上で、inventory にピン留めされた**リテラルのコントローラパス**を再作成する：enderpin v0.4.3 リリース資産（linux-x64 inspector / linux-arm64 サーバー用バイナリ）をダウンロード→SHA256検証→配置
+- 各 run はクリーンな ephemeral VM 上で、inventory にピン留めされた**リテラルのコントローラパス**を再作成する：enderpin v0.4.4 リリース資産（linux-x64 inspector / linux-arm64 サーバー用バイナリ）をダウンロード→SHA256検証→配置
 - 前回デプロイ記録 `last.json` は `actions/cache`（`enderpin-state-*`）で run 間に永続化され、plan の diff（Added/Changed/Unchanged）に使われる
 - SSH は **CD専用鍵**（GitHub secret `ENDERPIN_SSH_KEY`。サーバーの `authorized_keys` には `restrict` 付きで登録済み）。ローカルコピー: `~/.enderpin-cd/ssh/enderpin_cd_ed25519`
 - GitHub Secrets: `ENDERPIN_VAULT`（暗号化vault.yml全文）/ `ENDERPIN_VAULT_PASSWORD` / `ENDERPIN_SSH_KEY`。Vars: `ENDERPIN_SECRET_REVISION`（vaultをローテーションしたら更新）/ `ENDERPIN_MANAGE_VPN=false`
 - `minecraft-production` environment は承認者なし＝pushで即デプロイ。手動承認を挟みたくなったら required reviewers を追加する
-- コントローラは linux-x64 だが、**linux-x64 と darwin-arm64 の v0.4.3 inspector は全ターゲットで解決結果がバイト一致**することを実測確認済み（x86_64 Linuxホストで実行比較）。サーバーへデプロイされるバイナリは linux-arm64 のまま
+- plan で入力に変更がなければ deploy を省略。変更があれば全台をステージングし、対象別の設定・lock・配布ファイル・バイナリ・systemd unit が変わったものだけ再起動する。
 - Macから手動デプロイする場合は override inventory `~/.enderpin-cd/inventory-mac.yml`（darwin-arm64 inspector ピン）を使う: `ansible-playbook -i ~/.enderpin-cd/inventory-mac.yml deploy.yml ...`
 
 ## プレイヤーの接続経路（解決済み）

@@ -1,9 +1,9 @@
-# Adapted from deploy/github-actions.yml (enderpin v0.4.3 template) for
+# Adapted from deploy/github-actions.yml (enderpin v0.4.4 template) for
 # GitHub-hosted ubuntu-latest runners (free for this public repository).
 #
 # Each run starts from a clean ephemeral VM, so every job re-creates the
 # literal controller paths pinned in deploy/ansible/inventory.yml:
-#   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.3 release
+#   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.4 release
 #     binaries (linux-x64 inspector + linux-arm64 server binary), downloaded
 #     and sha256-verified on every run
 #   - /Users/aobahibino/.enderpin-cd/state/ last.json deployment record,
@@ -33,12 +33,15 @@ env:
   ENDERPIN_CD_ROOT: /Users/aobahibino/.enderpin-cd
 jobs:
   plan:
+    outputs:
+      noop: ${{ steps.prepare.outputs.noop }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Prepare pinned enderpin binaries
         run: |
@@ -48,15 +51,15 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           for asset in enderpin-linux-x64 enderpin-linux-arm64; do
-            curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
+            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.4/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
             cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "12a207080210abcf522274731f4d29f32150df9afa56be2e0fef3ebba083e4ac  enderpin-linux-x64" | sha256sum -c -
-          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | sha256sum -c -
+          echo "51bbc3a19aaf0e2b420aee550fdf85ecf2407cc82c9e4bbacb1f18b9c0db6bc0  enderpin-linux-x64" | sha256sum -c -
+          echo "21f9593292e89221e897ad378739bc51f28ab03e4bf0ef126de458b13cc049d4  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
@@ -68,11 +71,17 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/enderpin-ansible"
           "$RUNNER_TEMP/enderpin-ansible/bin/pip" install -r deploy/ansible/requirements.txt
       - name: Prepare the non-secret manifest and effective diff
+        id: prepare
         run: |
           mkdir -p "$RUNNER_TEMP/enderpin-review"
           "$RUNNER_TEMP/enderpin-ansible/bin/python" -B deploy/cd.py plan \
             --manifest "$RUNNER_TEMP/enderpin-review/manifest.json" \
             --previous "$ENDERPIN_STATE/last.json"
+          if [ -f "$RUNNER_TEMP/enderpin-review/manifest.noop" ]; then
+            echo "noop=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "noop=false" >> "$GITHUB_OUTPUT"
+          fi
           cat "$RUNNER_TEMP/enderpin-review/manifest.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
@@ -82,6 +91,7 @@ jobs:
           retention-days: 30
   deploy:
     needs: plan
+    if: needs.plan.outputs.noop != 'true'
     environment: minecraft-production
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -89,6 +99,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Prepare pinned enderpin binaries
         run: |
@@ -98,15 +109,15 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           for asset in enderpin-linux-x64 enderpin-linux-arm64; do
-            curl -sSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.3/$asset.tgz"
+            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.4/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
             cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "12a207080210abcf522274731f4d29f32150df9afa56be2e0fef3ebba083e4ac  enderpin-linux-x64" | sha256sum -c -
-          echo "3e56673ad9e94c36995eef8515fb9e6912ad2303183876d361ab02d8e94c3282  enderpin-linux-arm64" | sha256sum -c -
+          echo "51bbc3a19aaf0e2b420aee550fdf85ecf2407cc82c9e4bbacb1f18b9c0db6bc0  enderpin-linux-x64" | sha256sum -c -
+          echo "21f9593292e89221e897ad378739bc51f28ab03e4bf0ef126de458b13cc049d4  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
