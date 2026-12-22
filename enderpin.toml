@@ -4,14 +4,6 @@ minecraft = "26.4.1"
 # --- 共有パッケージグループ ---
 
 # Fabricバックエンド共通（survival / creative-flat / creative-seed）
-[groups.backend.packages.xaeros-world-map]
-modrinth = "xaeros-world-map"
-kind = "mod"
-
-[groups.backend.packages.xaeros-minimap]
-modrinth = "xaeros-minimap"
-kind = "mod"
-
 [groups.backend.packages.fabric-api]
 modrinth = "fabric-api"
 kind = "mod"
@@ -101,7 +93,7 @@ kind = "mod"
 # --- プロファイル ---
 
 [profiles.fabric-backend]
-enabled = ["xaeros-world-map", "xaeros-minimap"]
+file_groups = ["map-id"]
 type = "server"
 loader = "fabric"
 groups = ["backend"]

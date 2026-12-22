@@ -1,0 +1,4 @@
+name: AomonaMapId
+version: '1.0.0'
+main: me.aomona.map.PaperMapId
+api-version: '26.4.1'

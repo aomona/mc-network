@@ -22,6 +22,16 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 - OCI セキュリティリスト（Default Security List for mona）に TCP 25575 from 0.0.0.0/0 を追加済み（OCI CLIで適用）
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
 
+## サーバーごとの地図
+
+Xaero’s World Map と Minimap はクライアントの任意機能。両方なしでも参加でき、配布クライアントには従来どおり両方を同梱する。World Map のサーバー側のIDを無視する設定はオフにする。
+
+Fabric 3台とPaperロビーは `map-id/` の小さなMod・プラグインで、クライアントが受信登録したチャンネルにだけ識別番号を送る。入室、チャンネル登録、復活、ディメンション移動で通知する。地図そのものやプレイヤー位置の同期は行わない。Velocityへの追加設定は不要。
+
+IDはメインワールドの `xaeromap.txt` に保存する。既存ファイルはそのまま引き継ぎ、ない場合だけ初回起動時に作成する。ワールドのバックアップにはこのファイルを含める。別サーバーとしてワールドを複製する際はIDの重複に注意。ファイルが壊れている場合は上書きせず通知を停止する。
+
+Java 25で `./map-id/build.sh` を実行すると両方のJARを生成し、保存形式と手元のXaeroクライアントJARでのデコードをテストする。事前にEnderpinでclient・survival・lobbyを同期し、FabricサーバーとPaperの展開済みライブラリを用意する。
+
 ## Discordでの運用
 
 - 指定チャンネルに入室・移動・退室を通知し、オンライン一覧を同じ投稿に反映する（変更時、約5秒間隔）。投稿IDはプロキシの `plugins/aomonabridge/players.id` に保存する。`/players` は本人だけに現在の一覧を表示する。
@@ -51,7 +61,7 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 ## MOD構成
 
 - **creative-flat / creative-seed 限定**: [WorldEdit 7.4.7-beta-01](https://modrinth.com/plugin/worldedit/version/Fgorsc3u)（Fabric版）
-- **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, xaeros-world-map, xaeros-minimap, fabricproxy-lite（Velocity転送に必須）
+- **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, Aomona Map ID, fabricproxy-lite（Velocity転送に必須）
 - **クライアント**: fabric-api, carpet, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）
 
 既知の制約（26.4.1時点）:
