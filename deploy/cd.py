@@ -61,6 +61,15 @@ def manifest(root, inventory_path, revision, config_revision=None, config_sha256
                             "launch": source["launch"], "sources": source["sources"], "files": source["files"],
                             "integration": integration, "inventory_overrides": overrides})
         hosts[host] = {"binary": identity, "inspector": inspector, "targets": targets}
+    feature = root / "bridge/dist/features.jar"
+    if feature.exists():
+        digest = record.digest(feature.read_bytes())
+        if digest != feature.with_suffix(".sha256").read_text().strip():
+            raise ValueError("feature digest mismatch")
+        for host in hosts.values():
+            for target in host["targets"]:
+                if target["instance"] == "proxy":
+                    target["features_sha256"] = digest
     templates = {str(path.relative_to(root)): record.digest(path.read_bytes())
                  for path in sorted((root / "deploy/ansible/templates").glob("*.j2"))}
     return {"schema_version": 1, "source_commit": revision, "configuration": config,

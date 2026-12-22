@@ -13,6 +13,12 @@
         src: templates/enderpin.service.j2
         dest: "/etc/systemd/system/enderpin-{{ instance.name }}.service"
         mode: '0644'
+    - name: Disconnect affected players with a retry message
+      ansible.builtin.include_tasks: maintenance.yml
+      vars:
+        maintenance_action: drain
+        maintenance_targets: "{{ [instance.name] }}"
+      when: discord_console | default(false) and bridge_running
     - name: Mark the start of live workspace changes
       ansible.builtin.set_fact:
         cutover: true
@@ -77,6 +83,11 @@
         argv: ["{{ instance_root }}/bin/enderpin", -C, "{{ instance_root }}/workspace", --cache-dir, "{{ instance_root }}/cache", permissions, --target, "{{ source.target }}", --no-interactive, approve, "{{ (installed_plan.stdout | from_json).fingerprint }}"]
       changed_when: true
       no_log: true
+    - name: Install matching features before starting the resident bridge
+      ansible.builtin.include_tasks: features.yml
+      vars:
+        live_reload: false
+      when: discord_console | default(false) and instance.name == 'proxy'
     - name: Launch with approval verification and sandbox enforcement
       ansible.builtin.systemd_service:
         name: "enderpin-{{ instance.name }}"
@@ -87,6 +98,13 @@
         host: "{{ '127.0.0.1' if instance.address == '0.0.0.0' else instance.address }}"
         port: "{{ instance.port }}"
         timeout: 180
+    - name: Verify the resident bridge loaded the reviewed code
+      become_user: ep_proxy
+      ansible.builtin.wait_for:
+        path: "{{ bridge_dir }}/features.active"
+        search_regex: "^{{ bridge_digest }}$"
+        timeout: 45
+      when: discord_console | default(false) and instance.name == 'proxy'
     - name: Verify that systemd still considers the instance active
       ansible.builtin.command:
         argv: [systemctl, is-active, "enderpin-{{ instance.name }}"]

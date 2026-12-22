@@ -1,0 +1,28 @@
+- name: Clear stale acknowledgements before a cold start
+  become_user: ep_proxy
+  ansible.builtin.file:
+    path: "{{ bridge_dir }}/{{ item }}"
+    state: absent
+  loop: [features.active, features.request]
+  when: not live_reload
+- name: Install the reviewed bridge module under the proxy account
+  become_user: ep_proxy
+  ansible.builtin.copy:
+    src: "{{ enderpin_source_root }}/bridge/dist/features.jar"
+    dest: "{{ bridge_dir }}/{{ 'features.next' if live_reload else 'features.jar' }}"
+    mode: '0600'
+- name: Request a live switch to this exact digest
+  become_user: ep_proxy
+  ansible.builtin.copy:
+    content: "{{ bridge_digest }}"
+    dest: "{{ bridge_dir }}/features.request"
+    mode: '0600'
+  when: live_reload
+- name: Wait for the resident bridge to confirm the new module
+  become_user: ep_proxy
+  ansible.builtin.wait_for:
+    path: "{{ bridge_dir }}/features.active"
+    search_regex: "^{{ bridge_digest }}$"
+    timeout: 350
+    sleep: 1
+  when: live_reload

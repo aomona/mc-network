@@ -15,3 +15,5 @@ javac -proc:none -encoding UTF-8 -cp "$(find lobby/run/libraries -name '*.jar' |
 jar --create --date=2026-01-01T00:00:00Z --file lobby/files/plugins/snow-lobby.jar \
     -C "$classes" . -C snow-lobby plugin.yml
 cp bridge/build/libs/aomona-bridge.jar proxy/files/plugins/
+cp bridge/build/libs/features.jar bridge/dist/
+shasum -a 256 bridge/dist/features.jar | cut -d" " -f1 >bridge/dist/features.sha256

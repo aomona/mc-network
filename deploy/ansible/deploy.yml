@@ -4,6 +4,10 @@
   serial: 1
   any_errors_fatal: true
   vars:
+    bridge_dir: "{{ enderpin_root }}/proxy/workspace/proxy/run/plugins/aomonabridge"
+    bridge_digest: "{{ lookup('file', enderpin_source_root ~ '/bridge/dist/features.sha256') | trim }}"
+    bridge_running: "{{ ansible_facts.services.get('enderpin-proxy.service', {}).get('state') == 'running' }}"
+    changed_names: "{{ enderpin_staged | selectattr('changed', 'defined') | selectattr('changed') | map(attribute='instance.name') | list }}"
     enderpin_source_root: "{{ playbook_dir }}/../.."
   pre_tasks:
     - name: Inspect the pinned controller binary before configuration inspection
@@ -150,6 +154,26 @@
           ansible.builtin.debug:
             msg: "Inputs match the installed state; not restarting: {{ enderpin_staged | selectattr('changed', 'defined') | rejectattr('changed') | map(attribute='instance') | map(attribute='name') | list | join(', ') }}"
           when: (enderpin_staged | selectattr('changed', 'defined') | rejectattr('changed') | list | length) > 0
+        - name: Inspect the running bridge module
+          become_user: ep_proxy
+          ansible.builtin.stat:
+            path: "{{ bridge_dir }}/features.jar"
+            checksum_algorithm: sha256
+          register: bridge_installed
+          when: discord_console | default(false) and bridge_running and 'proxy' not in changed_names
+        - name: Reload changed Discord and vote code without interrupting Velocity
+          ansible.builtin.include_tasks: features.yml
+          vars:
+            live_reload: true
+          when: >-
+            discord_console | default(false) and bridge_running and 'proxy' not in changed_names
+            and bridge_installed.stat.checksum | default('') != bridge_digest
+        - name: Announce one rolling restart for all changed services
+          ansible.builtin.include_tasks: maintenance.yml
+          vars:
+            maintenance_action: wait
+            maintenance_targets: "{{ changed_names }}"
+          when: discord_console | default(false) and bridge_running and changed_names | length > 0
         - name: Deploy changed instances one at a time from validated staging
           ansible.builtin.include_tasks: instance.yml
           loop: "{{ enderpin_staged | selectattr('changed', 'defined') | selectattr('changed') | list }}"

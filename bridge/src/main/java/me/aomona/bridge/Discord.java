@@ -6,7 +6,7 @@ import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.events.session.ReadyEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.interactions.commands.OptionType;
-import net.dv8tion.jda.api.requests.GatewayIntent;
+
 import org.slf4j.Logger;
 import java.io.IOException;
 import java.util.*;
@@ -15,22 +15,28 @@ import java.util.concurrent.*;
 import net.dv8tion.jda.api.interactions.commands.build.OptionData;
 import java.util.function.BiConsumer;
 
-final class Discord extends ListenerAdapter {
-    private final String guild, channel, role;
-    private final Links links;
-    private final BiConsumer<String,String> receive;
-    private final Logger log;
-    private final JDA bot;
+public final class Discord extends ListenerAdapter implements Features {
+    private String guild, channel, role;
+    private Links links;
+    private BiConsumer<String,String> receive;
+    private Logger log;
+    private JDA bot;
     private volatile boolean registered;
-    private final String adminRole;
-    private final Console console;
-    private final Path messageFile;
+    private String adminRole;
+    private Console console;
+    private Path messageFile;
     private String published, messageId;
     private volatile String players = "**オンライン 0人**";
     private final ScheduledExecutorService roster = Executors.newSingleThreadScheduledExecutor();
     private final ExecutorService commands = Executors.newSingleThreadExecutor();
 
-    Discord(Properties config, Links links, BiConsumer<String,String> receive, Path dir, Logger log) {
+    private Maintenance maintenance;
+    private boolean started;
+
+    @Override public void prepare(Properties config, Links links, BiConsumer<String,String> receive, Path dir,
+                                  Logger log, com.velocitypowered.api.proxy.ProxyServer proxy, JDA bot) {
+        maintenance = new Maintenance(proxy, dir);
+        this.bot = bot;
         adminRole = config.getProperty("adminRole", "");
         console = new Console(config.getProperty("token"));
         messageFile = dir.resolve("players.id");
@@ -42,8 +48,6 @@ final class Discord extends ListenerAdapter {
         this.links = links;
         this.receive = receive;
         this.log = log;
-        bot = JDABuilder.createLight(config.getProperty("token"), GatewayIntent.GUILD_MESSAGES,
-            GatewayIntent.MESSAGE_CONTENT).addEventListeners(this).build();
     }
 
     static String formatPlayers(Map<String,List<String>> groups) {
@@ -60,7 +64,7 @@ final class Discord extends ListenerAdapter {
         return s.length() <= 1900 ? s : s.substring(0,1899) + "…";
     }
 
-    void updatePlayers(Map<String,List<String>> groups) {
+    @Override public void updatePlayers(Map<String,List<String>> groups) {
         players = formatPlayers(groups);
     }
 
@@ -122,7 +126,13 @@ final class Discord extends ListenerAdapter {
     }
 
     @Override public void onReady(ReadyEvent e) {
-        var server = e.getJDA().getGuildById(guild);
+        activate();
+    }
+
+    @Override public synchronized void activate() {
+        if (started || bot.getStatus() != JDA.Status.CONNECTED) return;
+        started = true;
+        var server = bot.getGuildById(guild);
         if (server == null || server.getTextChannelById(channel) == null) {
             log.error("Discord guild or text channel unavailable");
             return;
@@ -141,7 +151,7 @@ final class Discord extends ListenerAdapter {
                    err -> log.error("Could not register /whitelist"));
     }
 
-    boolean ready() { return registered && bot.getStatus() == JDA.Status.CONNECTED; }
+    @Override public boolean ready() { return registered && bot.getStatus() == JDA.Status.CONNECTED; }
 
     @Override public void onSlashCommandInteraction(SlashCommandInteractionEvent e) {
         if (e.getGuild() == null || !guild.equals(e.getGuild().getId())) return;
@@ -176,7 +186,7 @@ final class Discord extends ListenerAdapter {
         receive.accept(e.getAuthor().getName(), text);
     }
 
-    void send(String text) {
+    @Override public void send(String text) {
         if (!ready()) return;
         var server = bot.getGuildById(guild);
         var target = server == null ? null : server.getTextChannelById(channel);
@@ -184,5 +194,10 @@ final class Discord extends ListenerAdapter {
             .setSuppressEmbeds(true).queue(ok -> {}, err -> log.warn("Discord relay failed"));
     }
 
-    void close() { roster.shutdownNow(); commands.shutdownNow(); bot.shutdownNow(); }
+    @Override public void tick() throws IOException { maintenance.poll(); }
+    @Override public void vote(com.velocitypowered.api.proxy.Player p, String nonce) { maintenance.vote(p,nonce); }
+    @Override public void leave(UUID id) { maintenance.leave(id); }
+    @Override public boolean busy() { return maintenance.busy(); }
+    @Override public boolean closing(String server) { return maintenance.closing(server); }
+    @Override public void close() { roster.shutdownNow(); commands.shutdown(); }
 }

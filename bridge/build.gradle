@@ -19,3 +19,29 @@ jar {
     exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', '**/module-info.class'
 }
 dependencyLocking { lockAllConfigurations() }
+
+// Keep JDA, login checks and Velocity event registrations in the resident JAR.
+def featureClasses = ['Discord', 'Console', 'Maintenance', 'RestartVote'].collect {
+    "me/aomona/bridge/${it}*.class".toString()
+}
+jar {
+    exclude featureClasses
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.register('featuresJar', Jar) {
+    archiveFileName = 'features.jar'
+    from sourceSets.main.output
+    include featureClasses
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+assemble.dependsOn featuresJar
+tasks.register('packagingSmoke', JavaExec) {
+    dependsOn testClasses, jar, featuresJar
+    classpath = files(sourceSets.test.output, tasks.jar.archiveFile, velocity)
+    mainClass = 'me.aomona.bridge.PackagingSmoke'
+    args tasks.featuresJar.archiveFile.get().asFile.absolutePath
+    enableAssertions = true
+}
+check.dependsOn packagingSmoke

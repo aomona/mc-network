@@ -6,7 +6,7 @@ import java.security.SecureRandom;
 import java.time.*;
 import java.util.*;
 
-final class Links {
+public final class Links {
     private record Pending(UUID player, Instant until) {}
     private final Map<String, Pending> codes = new HashMap<>();
     private final Map<String, Instant> cooldown = new HashMap<>();
@@ -36,7 +36,7 @@ final class Links {
         return code;
     }
 
-    synchronized String redeem(String user, String code) throws IOException {
+    public synchronized String redeem(String user, String code) throws IOException {
         if (accounts.containsKey(user)) return "このDiscordアカウントは登録済みです。";
         Instant now = clock.instant();
         cooldown.values().removeIf(end -> !now.isBefore(end));

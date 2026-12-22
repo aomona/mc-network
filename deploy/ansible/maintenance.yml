@@ -1,0 +1,6 @@
+- name: Wait for Velocity to confirm the maintenance request
+  become_user: ep_proxy
+  ansible.builtin.command:
+    argv: "{{ ['python3', '-I', '-c', lookup('ansible.builtin.file', 'files/maintenance.py'), bridge_dir, maintenance_action] + maintenance_targets }}"
+    expand_argument_vars: false
+  changed_when: false
