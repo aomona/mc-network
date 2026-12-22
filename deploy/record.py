@@ -22,7 +22,7 @@ INVENTORY_VARIABLES = {
     "enderpin_backends", "enderpin_try", "enderpin_vpn", "enderpin_vpn_clients",
     "enderpin_pki_directory", "enderpin_instances", "enderpin_decommission",
     "enderpin_inspector", "enderpin_inspector_version", "enderpin_inspector_sha256",
-    "enderpin_backup_keep",
+    "enderpin_backup_keep", "discord_console",
 }
 
 
