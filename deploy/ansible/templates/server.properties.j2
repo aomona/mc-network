@@ -3,5 +3,12 @@
 server-ip={{ instance.address }}
 server-port={{ instance.port }}
 online-mode={{ 'true' if source.runtime == 'fabric' else 'false' }}
-enable-rcon=false
 enable-query=false
+{% if discord_console | default(false) and instance.address == '127.0.0.1' %}
+enable-rcon=true
+broadcast-rcon-to-ops=false
+rcon.port={{ instance.port | int + 1000 }}
+rcon.password={{ ('mc-console/' ~ instance.name ~ '/' ~ (lookup('ansible.builtin.env', 'DISCORD_BOT_TOKEN') | trim or undef())) | hash('sha256') }}
+{% else %}
+enable-rcon=false
+{% endif %}

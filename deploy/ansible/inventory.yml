@@ -22,6 +22,7 @@ all:
     enderpin_accept_eula: true
     # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1.
     # The proxy binds all interfaces: public (OCI NAT) and VPN.
+    discord_console: true
     enderpin_proxy_address: 127.0.0.1
     enderpin_backend_interface: lo
     enderpin_backends:

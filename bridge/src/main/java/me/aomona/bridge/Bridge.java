@@ -14,6 +14,8 @@ import org.slf4j.Logger;
 import java.nio.file.*;
 import java.time.Clock;
 import java.util.*;
+import com.velocitypowered.api.event.player.ServerPostConnectEvent;
+import com.velocitypowered.api.event.connection.DisconnectEvent;
 
 public final class Bridge {
     private final ProxyServer proxy;
@@ -56,7 +58,7 @@ public final class Bridge {
             try (var in = Files.newInputStream(dir.resolve("discord.properties"))) { settings.load(in); }
             settings.setProperty("token", Files.readString(dir.resolve("token")).strip());
             Links store = new Links(dir.resolve("links.properties"), Clock.systemUTC());
-            discord = new Discord(settings, store, this::fromDiscord, log);
+            discord = new Discord(settings, store, this::fromDiscord, dir, log);
             links = store;
             log.info("AomonaBridge initialized");
         } catch (Exception e) {
@@ -75,6 +77,38 @@ public final class Bridge {
             : "Discordで次のコマンドを実行して再接続してください。\n/whitelist code:" + code
               + "\n発行から5分間有効です。コードは他の人に教えないでください。";
         event.setResult(ResultedEvent.ComponentResult.denied(Component.text(text)));
+    }
+
+    private final Map<UUID,Player> online = new HashMap<>();
+
+    private void roster() {
+        Map<String,List<String>> groups = new LinkedHashMap<>();
+        Console.SERVERS.forEach(name -> groups.put(name, new ArrayList<>()));
+        for (Player p : online.values()) p.getCurrentServer().ifPresent(c ->
+            groups.computeIfAbsent(c.getServerInfo().getName(), k -> new ArrayList<>()).add(p.getUsername()));
+        discord.updatePlayers(groups);
+    }
+
+    @Subscribe public synchronized void connected(ServerPostConnectEvent event) {
+        Player p = event.getPlayer();
+        if (discord == null || !p.isActive()) return;
+        p.getCurrentServer().ifPresent(c -> {
+            String to = c.getServerInfo().getName();
+            online.put(p.getUniqueId(), p);
+            var old = event.getPreviousServer();
+            if (old == null || !old.getServerInfo().getName().equals(to))
+                discord.send("`" + p.getUsername() + "` " + (old == null ? "入室 → " : old.getServerInfo().getName() + " → ") + to);
+            roster();
+        });
+    }
+
+    @Subscribe public synchronized void disconnected(DisconnectEvent event) {
+        Player p = event.getPlayer();
+        if (online.get(p.getUniqueId()) != p) return;
+        online.remove(p.getUniqueId());
+        discord.send("`" + p.getUsername() + "` 退室" +
+            p.getCurrentServer().map(c -> " ← " + c.getServerInfo().getName()).orElse(""));
+        roster();
     }
 
     static String clean(String text) {

@@ -7,7 +7,7 @@ from ansible.errors import AnsibleFilterError
 import yaml
 
 
-PROPERTIES = {"server-ip", "server-port", "online-mode", "enable-rcon", "enable-query"}
+PROPERTIES = {"server-ip", "server-port", "online-mode", "rcon.password", "rcon.port", "broadcast-rcon-to-ops", "enable-rcon", "enable-query"}
 VELOCITY = {"bind", "online-mode", "player-info-forwarding-mode", "forwarding-secret-file", "servers", "forced-hosts"}
 FABRIC = {"secret", "hackOnlineMode", "hackEarlySend", "hackMessageChain"}
 

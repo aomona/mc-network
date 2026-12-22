@@ -22,6 +22,12 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 - OCI セキュリティリスト（Default Security List for mona）に TCP 25575 from 0.0.0.0/0 を追加済み（OCI CLIで適用）
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
 
+## Discordでの運用
+
+- 指定チャンネルに入室・移動・退室を通知し、オンライン一覧を同じ投稿に反映する（変更時、約5秒間隔）。投稿IDはプロキシの `plugins/aomonabridge/players.id` に保存する。`/players` は本人だけに現在の一覧を表示する。
+- 指定ギルドの Admin ロール（`discord.properties` の `adminRole` ID）だけが `/mc server:survival command:list` を実行できる。選択先は lobby、survival、creative_flat、creative_seed。先頭の / は省略可。**コンソール権限で実行される**ためロール付与は慎重に行う。応答は本人限定で先頭パケットの約1900文字まで。コマンド自体のゲーム内通知やサーバーログは残る場合がある。
+- 本番inventoryの `discord_console: true` で127.0.0.1のバックエンドにのみRCONを設定する。ポートはゲーム用+1000（26571〜26574）。Botトークンからサーバーごとに別のパスワードを導出する。トークン変更時は全台を再デプロイする。生成されたserver.propertiesとバックアップは秘密情報として扱う。
+
 ## 雪の広場とDiscord連携
 
 初回接続時に表示された5桁の番号を、指定Discordサーバーで `/whitelist code:12345` のように入力して再接続する。番号は発行から5分有効で、再試行は30秒ごと。1人1アカウント。Discordメンバー全員が登録可能。登録後はDiscord脱退時にも自動解除されない。解除はプロキシ停止中に `proxy/run/plugins/aomonabridge/links.properties` の該当Discord IDの行を削除して再起動する。
@@ -45,8 +51,8 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 ## MOD構成
 
 - **creative-flat / creative-seed 限定**: [WorldEdit 7.4.7-beta-01](https://modrinth.com/plugin/worldedit/version/Fgorsc3u)（Fabric版）
-- **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, fabricproxy-lite（Velocity転送に必須）
-- **クライアント**: fabric-api, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）
+- **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, xaeros-world-map, xaeros-minimap, fabricproxy-lite（Velocity転送に必須）
+- **クライアント**: fabric-api, carpet, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）
 
 既知の制約（26.4.1時点）:
 - Open Parties and Claims（Xaeroマップのサーバー側）は 26.3 までしかリリースがなく未導入

@@ -1,9 +1,14 @@
 format = 4
 
 [targets.client]
-fingerprint = "f1d4700b0fdf5c57f953a32164954abaeab77b8e4b4e7df3640808e49d8e1e959e7990e8c9ed0c9de7cc956bbe2b1010709bb4b722141cd06521ddccec89f84c"
+fingerprint = "0befaaf4a66074c2d087b760613102adf02a78d0d480275f29223ee3c450f87fb3991bbcb075b20b4a48f2e62e96e3db0dcc51bb4fad7dfe09ac8aa135068456"
 minecraft = "26.4.1"
 loader = "fabric"
+
+[targets.client.requests.carpet]
+modrinth = "carpet"
+kind = "mod"
+prerelease = false
 
 [targets.client.requests.entityculling]
 modrinth = "entityculling"
@@ -214,6 +219,23 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:TQTTVgYE"
+name = "carpet"
+kind = "mod"
+project = "TQTTVgYE"
+version = "3vL3AIxh"
+version_number = "26.4.1"
+url = "https://cdn.modrinth.com/data/TQTTVgYE/versions/3vL3AIxh/fabric-carpet-26.4.1%2Bv261219.jar"
+filename = "fabric-carpet-26.4.1+v261219.jar"
+sha512 = "0c57e34ba36c529a62d82d309c4446a4a425b8637a8788aba54623f42d20c0ba3d76beeeb23e27475bf9d6b4cca34e4b180875173b00052865693c22729f3b88"
+size = 1723755
+default_sides = ["server"]
+roots = ["carpet"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
 key = "modrinth:UMxybHE8"
 name = "minihud"
 kind = "mod"
@@ -322,7 +344,7 @@ incompatible = []
 optional = []
 
 [targets.creative-flat]
-fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
+fingerprint = "3d0cdc8e5556d9a5e8843a6ad41c276a91f384606ab1ccfd1357b2654a1d644589b819927f072d3719e070b27ca2d7a60e2ab01b8004f83bb258b1a6ac174ae5"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -357,6 +379,35 @@ kind = "mod"
 version = "Fgorsc3u"
 prerelease = true
 
+[targets.creative-flat.requests.xaeros-minimap]
+modrinth = "xaeros-minimap"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.xaeros-world-map]
+modrinth = "xaeros-world-map"
+kind = "mod"
+prerelease = false
+
+[[targets.creative-flat.packages]]
+key = "modrinth:1bokaNcj"
+name = "xaeros-minimap"
+kind = "mod"
+project = "1bokaNcj"
+version = "RtnsXSIr"
+version_number = "fabric-26.4-26.6.4"
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/RtnsXSIr/xaerominimap-fabric-26.4-26.6.4.jar"
+filename = "xaerominimap-fabric-26.4-26.6.4.jar"
+sha512 = "b1e70dd1cc21a1e23e593f7ba32eb6ee11c596b8b501f9341fad7c774c0e1590f51c429c599fb7c9cc3b051a88552a40e2a86cf81fac3eb7a8d8c6832cceaa65"
+size = 2214130
+default_sides = ["client"]
+roots = ["xaeros-minimap"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.creative-flat.packages.optional]]
+project = "gF3BGWvG"
+
 [[targets.creative-flat.packages]]
 key = "modrinth:1u6JkXh5"
 name = "worldedit"
@@ -390,6 +441,25 @@ roots = ["fabricproxy-lite"]
 required = []
 incompatible = []
 optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:NcUtCpym"
+name = "xaeros-world-map"
+kind = "mod"
+project = "NcUtCpym"
+version = "b2k8JmOb"
+version_number = "fabric-26.4-1.47.5"
+url = "https://cdn.modrinth.com/data/NcUtCpym/versions/b2k8JmOb/xaeroworldmap-fabric-26.4-1.47.5.jar"
+filename = "xaeroworldmap-fabric-26.4-1.47.5.jar"
+sha512 = "b1962ad227bedc3249bd0cf536f5b22f020a80eb8af15a7e2ed81a98842484723d93a78aab115a9d3933a01e683bcf7896e30f8a4e9b0a898228e08b2de32378"
+size = 1479621
+default_sides = ["client"]
+roots = ["xaeros-world-map"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.creative-flat.packages.optional]]
+project = "gF3BGWvG"
 
 [[targets.creative-flat.packages]]
 key = "modrinth:P7dR8mSH"
@@ -469,7 +539,7 @@ incompatible = []
 optional = []
 
 [targets.creative-seed]
-fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
+fingerprint = "3d0cdc8e5556d9a5e8843a6ad41c276a91f384606ab1ccfd1357b2654a1d644589b819927f072d3719e070b27ca2d7a60e2ab01b8004f83bb258b1a6ac174ae5"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -504,6 +574,35 @@ kind = "mod"
 version = "Fgorsc3u"
 prerelease = true
 
+[targets.creative-seed.requests.xaeros-minimap]
+modrinth = "xaeros-minimap"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.xaeros-world-map]
+modrinth = "xaeros-world-map"
+kind = "mod"
+prerelease = false
+
+[[targets.creative-seed.packages]]
+key = "modrinth:1bokaNcj"
+name = "xaeros-minimap"
+kind = "mod"
+project = "1bokaNcj"
+version = "RtnsXSIr"
+version_number = "fabric-26.4-26.6.4"
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/RtnsXSIr/xaerominimap-fabric-26.4-26.6.4.jar"
+filename = "xaerominimap-fabric-26.4-26.6.4.jar"
+sha512 = "b1e70dd1cc21a1e23e593f7ba32eb6ee11c596b8b501f9341fad7c774c0e1590f51c429c599fb7c9cc3b051a88552a40e2a86cf81fac3eb7a8d8c6832cceaa65"
+size = 2214130
+default_sides = ["client"]
+roots = ["xaeros-minimap"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.creative-seed.packages.optional]]
+project = "gF3BGWvG"
+
 [[targets.creative-seed.packages]]
 key = "modrinth:1u6JkXh5"
 name = "worldedit"
@@ -537,6 +636,25 @@ roots = ["fabricproxy-lite"]
 required = []
 incompatible = []
 optional = []
+
+[[targets.creative-seed.packages]]
+key = "modrinth:NcUtCpym"
+name = "xaeros-world-map"
+kind = "mod"
+project = "NcUtCpym"
+version = "b2k8JmOb"
+version_number = "fabric-26.4-1.47.5"
+url = "https://cdn.modrinth.com/data/NcUtCpym/versions/b2k8JmOb/xaeroworldmap-fabric-26.4-1.47.5.jar"
+filename = "xaeroworldmap-fabric-26.4-1.47.5.jar"
+sha512 = "b1962ad227bedc3249bd0cf536f5b22f020a80eb8af15a7e2ed81a98842484723d93a78aab115a9d3933a01e683bcf7896e30f8a4e9b0a898228e08b2de32378"
+size = 1479621
+default_sides = ["client"]
+roots = ["xaeros-world-map"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.creative-seed.packages.optional]]
+project = "gF3BGWvG"
 
 [[targets.creative-seed.packages]]
 key = "modrinth:P7dR8mSH"
@@ -632,7 +750,7 @@ packages = []
 [targets.proxy.requests]
 
 [targets.survival]
-fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+fingerprint = "50fbcca15b67fcc1400a7bd172acffb109097ba3712c375ec07ab904a39604af3dd87b8af07ef1470331183bcf0296e6ae210c0a0eafaa671e257cbb495aea0f"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -661,6 +779,35 @@ modrinth = "lithium"
 kind = "mod"
 prerelease = false
 
+[targets.survival.requests.xaeros-minimap]
+modrinth = "xaeros-minimap"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.xaeros-world-map]
+modrinth = "xaeros-world-map"
+kind = "mod"
+prerelease = false
+
+[[targets.survival.packages]]
+key = "modrinth:1bokaNcj"
+name = "xaeros-minimap"
+kind = "mod"
+project = "1bokaNcj"
+version = "RtnsXSIr"
+version_number = "fabric-26.4-26.6.4"
+url = "https://cdn.modrinth.com/data/1bokaNcj/versions/RtnsXSIr/xaerominimap-fabric-26.4-26.6.4.jar"
+filename = "xaerominimap-fabric-26.4-26.6.4.jar"
+sha512 = "b1e70dd1cc21a1e23e593f7ba32eb6ee11c596b8b501f9341fad7c774c0e1590f51c429c599fb7c9cc3b051a88552a40e2a86cf81fac3eb7a8d8c6832cceaa65"
+size = 2214130
+default_sides = ["client"]
+roots = ["xaeros-minimap"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.survival.packages.optional]]
+project = "gF3BGWvG"
+
 [[targets.survival.packages]]
 key = "modrinth:8dI2tmqs"
 name = "fabricproxy-lite"
@@ -677,6 +824,25 @@ roots = ["fabricproxy-lite"]
 required = []
 incompatible = []
 optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:NcUtCpym"
+name = "xaeros-world-map"
+kind = "mod"
+project = "NcUtCpym"
+version = "b2k8JmOb"
+version_number = "fabric-26.4-1.47.5"
+url = "https://cdn.modrinth.com/data/NcUtCpym/versions/b2k8JmOb/xaeroworldmap-fabric-26.4-1.47.5.jar"
+filename = "xaeroworldmap-fabric-26.4-1.47.5.jar"
+sha512 = "b1962ad227bedc3249bd0cf536f5b22f020a80eb8af15a7e2ed81a98842484723d93a78aab115a9d3933a01e683bcf7896e30f8a4e9b0a898228e08b2de32378"
+size = 1479621
+default_sides = ["client"]
+roots = ["xaeros-world-map"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.survival.packages.optional]]
+project = "gF3BGWvG"
 
 [[targets.survival.packages]]
 key = "modrinth:P7dR8mSH"
