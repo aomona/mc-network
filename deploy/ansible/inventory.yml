@@ -6,18 +6,18 @@ all:
   vars:
     ansible_user: opc
     enderpin_root: /srv/enderpin
-    # Pinned controller-side binaries, enderpin v0.4.4 release assets.
+    # Pinned controller-side binaries, enderpin v0.4.6 release assets.
     # These literal paths are recreated by .github/workflows/deploy.yml on each
-    # GitHub-hosted ubuntu-latest run (download from the v0.4.4 release +
+    # GitHub-hosted ubuntu-latest run (download from the v0.4.6 release +
     # sha256 verify). The CI controller is linux-x64; the binary deployed to
     # the server stays linux-arm64 (target host is aarch64).
     # Mac override: ~/.enderpin-cd/inventory-mac.yml
     enderpin_inspector: /Users/aobahibino/.enderpin-cd/bin/enderpin-linux-x64
-    enderpin_inspector_version: "0.4.4"
-    enderpin_inspector_sha256: 51bbc3a19aaf0e2b420aee550fdf85ecf2407cc82c9e4bbacb1f18b9c0db6bc0
+    enderpin_inspector_version: "0.4.6"
+    enderpin_inspector_sha256: da76d17b9efa966276589ff51eefbdbd705cede07a04a73b3d5651d3229df452
     enderpin_binary: /Users/aobahibino/.enderpin-cd/bin/enderpin-linux-arm64
-    enderpin_binary_version: "0.4.4"
-    enderpin_binary_sha256: 21f9593292e89221e897ad378739bc51f28ab03e4bf0ef126de458b13cc049d4
+    enderpin_binary_version: "0.4.6"
+    enderpin_binary_sha256: 26445594d30ec657b23252078fe74854b1f6481d92df9cc9e17ed5711a098226
     # EULA reviewed and accepted by the operator on 2026-12-20.
     enderpin_accept_eula: true
     # Single host: backends bind to loopback, Velocity reaches them via 127.0.0.1.

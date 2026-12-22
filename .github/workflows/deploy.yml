@@ -1,9 +1,9 @@
-# Adapted from deploy/github-actions.yml (enderpin v0.4.4 template) for
+# Adapted from deploy/github-actions.yml (enderpin v0.4.6 template) for
 # GitHub-hosted ubuntu-latest runners (free for this public repository).
 #
 # Each run starts from a clean ephemeral VM, so every job re-creates the
 # literal controller paths pinned in deploy/ansible/inventory.yml:
-#   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.4 release
+#   - /Users/aobahibino/.enderpin-cd/bin/   pinned enderpin v0.4.6 release
 #     binaries (linux-x64 inspector + linux-arm64 server binary), downloaded
 #     and sha256-verified on every run
 #   - /Users/aobahibino/.enderpin-cd/state/ last.json deployment record,
@@ -12,6 +12,12 @@
 # ENDERPIN_SSH_KEY, public key installed on the server with `restrict`).
 name: Deploy Minecraft network
 on:
+  workflow_dispatch:
+    inputs:
+      binary_only:
+        description: Install only the pinned Enderpin binary without restarting game services
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore:
@@ -19,7 +25,6 @@ on:
       - 'docs/**'
       - 'client/**'
       - '.gitignore'
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -51,15 +56,15 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           for asset in enderpin-linux-x64 enderpin-linux-arm64; do
-            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.4/$asset.tgz"
+            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.6/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
             cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "51bbc3a19aaf0e2b420aee550fdf85ecf2407cc82c9e4bbacb1f18b9c0db6bc0  enderpin-linux-x64" | sha256sum -c -
-          echo "21f9593292e89221e897ad378739bc51f28ab03e4bf0ef126de458b13cc049d4  enderpin-linux-arm64" | sha256sum -c -
+          echo "da76d17b9efa966276589ff51eefbdbd705cede07a04a73b3d5651d3229df452  enderpin-linux-x64" | sha256sum -c -
+          echo "26445594d30ec657b23252078fe74854b1f6481d92df9cc9e17ed5711a098226  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
@@ -91,7 +96,7 @@ jobs:
           retention-days: 30
   deploy:
     needs: plan
-    if: needs.plan.outputs.noop != 'true'
+    if: github.ref == 'refs/heads/main' && (inputs.binary_only || needs.plan.outputs.noop != 'true')
     environment: minecraft-production
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -109,15 +114,15 @@ jobs:
           work=$(mktemp -d)
           cd "$work"
           for asset in enderpin-linux-x64 enderpin-linux-arm64; do
-            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.4/$asset.tgz"
+            curl -fsSL -o "$asset.tgz" "https://github.com/aomona/enderpin/releases/download/v0.4.6/$asset.tgz"
             mkdir -p "x-$asset"
             tar xzf "$asset.tgz" -C "x-$asset"
             cp "x-$asset/package/bin/enderpin" "$ENDERPIN_CD_ROOT/bin/$asset"
             chmod 755 "$ENDERPIN_CD_ROOT/bin/$asset"
           done
           cd "$ENDERPIN_CD_ROOT/bin"
-          echo "51bbc3a19aaf0e2b420aee550fdf85ecf2407cc82c9e4bbacb1f18b9c0db6bc0  enderpin-linux-x64" | sha256sum -c -
-          echo "21f9593292e89221e897ad378739bc51f28ab03e4bf0ef126de458b13cc049d4  enderpin-linux-arm64" | sha256sum -c -
+          echo "da76d17b9efa966276589ff51eefbdbd705cede07a04a73b3d5651d3229df452  enderpin-linux-x64" | sha256sum -c -
+          echo "26445594d30ec657b23252078fe74854b1f6481d92df9cc9e17ed5711a098226  enderpin-linux-arm64" | sha256sum -c -
       - name: Restore previous deployment record
         uses: actions/cache/restore@v4
         with:
@@ -145,7 +150,12 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/enderpin-ansible"
           "$RUNNER_TEMP/enderpin-ansible/bin/pip" install -r deploy/ansible/requirements.txt
+      - name: Install Enderpin for the next service start
+        if: inputs.binary_only == true
+        working-directory: deploy/ansible
+        run: '"$RUNNER_TEMP/enderpin-ansible/bin/ansible-playbook" -i inventory.yml upgrade.yml'
       - name: Apply exactly the reviewed inputs
+        if: inputs.binary_only != true
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           ENDERPIN_VAULT: ${{ secrets.ENDERPIN_VAULT }}
@@ -158,11 +168,13 @@ jobs:
             --previous "$ENDERPIN_STATE/last.json" --record "$ENDERPIN_STATE/last.json"
           cp "$ENDERPIN_STATE/last.json" "$RUNNER_TEMP/enderpin-review/applied.json"
       - name: Persist deployment record
+        if: inputs.binary_only != true
         uses: actions/cache/save@v4
         with:
           path: ${{ env.ENDERPIN_STATE }}
           key: enderpin-state-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
+        if: inputs.binary_only != true
         with:
           name: deployment-applied
           path: ${{ runner.temp }}/enderpin-review/applied.json
