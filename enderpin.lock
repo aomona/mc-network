@@ -1,12 +1,32 @@
 format = 4
 
 [targets.client]
-fingerprint = "0befaaf4a66074c2d087b760613102adf02a78d0d480275f29223ee3c450f87fb3991bbcb075b20b4a48f2e62e96e3db0dcc51bb4fad7dfe09ac8aa135068456"
+fingerprint = "5105ec533b064df67c24676161c30185ef4c0fc57b3b11f116e8e6c76be3cd313814708faee778f28100a20a0212fc1a9b2b31e2b15536ec26d7d2757c77cb8d"
 minecraft = "26.4.1"
 loader = "fabric"
 
+[targets.client.requests.appleskin]
+modrinth = "appleskin"
+kind = "mod"
+prerelease = false
+
 [targets.client.requests.carpet]
 modrinth = "carpet"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.chat-heads]
+modrinth = "chat-heads"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.continuity]
+modrinth = "continuity"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.dynamic-fps]
+modrinth = "dynamic-fps"
 kind = "mod"
 prerelease = false
 
@@ -17,6 +37,16 @@ prerelease = false
 
 [targets.client.requests.fabric-api]
 modrinth = "fabric-api"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.flashback]
+url = "https://cdn.modrinth.com/data/4das1Fjq/versions/x7BfcoDE/Flashback-0.50.0-for-MC26.4.jar"
 kind = "mod"
 prerelease = false
 
@@ -35,8 +65,18 @@ modrinth = "item-scroller"
 kind = "mod"
 prerelease = false
 
+[targets.client.requests.jade]
+modrinth = "jade"
+kind = "mod"
+prerelease = false
+
 [targets.client.requests.litematica]
 modrinth = "litematica"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.lithium]
+modrinth = "lithium"
 kind = "mod"
 prerelease = false
 
@@ -55,8 +95,18 @@ modrinth = "modmenu"
 kind = "mod"
 prerelease = true
 
+[targets.client.requests.reeses-sodium-options]
+modrinth = "reeses-sodium-options"
+kind = "mod"
+prerelease = false
+
 [targets.client.requests.sodium]
 modrinth = "sodium"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.sodium-extra]
+modrinth = "sodium-extra"
 kind = "mod"
 prerelease = false
 
@@ -74,6 +124,23 @@ prerelease = false
 modrinth = "xaeros-world-map"
 kind = "mod"
 prerelease = false
+
+[[targets.client.packages]]
+key = "modrinth:1IjD5062"
+name = "continuity"
+kind = "mod"
+project = "1IjD5062"
+version = "Jt2sCWTQ"
+version_number = "3.0.1+26.3"
+url = "https://cdn.modrinth.com/data/1IjD5062/versions/Jt2sCWTQ/continuity-3.0.1%2B26.3.jar"
+filename = "continuity-3.0.1+26.3.jar"
+sha512 = "1ec1e3b2f73c26b19445d664822a8936e9076f4d8855a2ed5fac19786daa8da42da8fdc9526c4a53c227a82819a87ad8e73d5b4fc003f6519c50454c33014f04"
+size = 1002033
+default_sides = ["client"]
+roots = ["continuity"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+optional = []
 
 [[targets.client.packages]]
 key = "modrinth:1bokaNcj"
@@ -129,6 +196,48 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:Bh37bMuy"
+name = "reeses-sodium-options"
+kind = "mod"
+project = "Bh37bMuy"
+version = "Yswi3f0r"
+version_number = "mc26.4-2.2.9+fabric"
+url = "https://cdn.modrinth.com/data/Bh37bMuy/versions/Yswi3f0r/reeses-sodium-options-fabric-2.2.9%2Bmc26.4.jar"
+filename = "reeses-sodium-options-fabric-2.2.9+mc26.4.jar"
+sha512 = "498a89b4135723721b315533414d7bf2518b11466752e95a4889af06212a80ffeda4d2eca2ccd5105221d5592ae2892d300b4d13f8ea1dfdc7bc9569a58294df"
+size = 251176
+default_sides = ["client"]
+roots = ["reeses-sodium-options"]
+required = ["modrinth:AANobbMI"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "PtjYWJkn"
+
+[[targets.client.packages.optional]]
+project = "YL57xq9U"
+
+[[targets.client.packages]]
+key = "modrinth:EsAfCjCV"
+name = "appleskin"
+kind = "mod"
+project = "EsAfCjCV"
+version = "isur8gjV"
+version_number = "3.0.10+mc26.4"
+url = "https://cdn.modrinth.com/data/EsAfCjCV/versions/isur8gjV/appleskin-fabric-mc26.4-3.0.10.jar"
+filename = "appleskin-fabric-mc26.4-3.0.10.jar"
+sha512 = "385a0142faf58f37a8c821ce3166a524ec21e6b86fc59cda02a142cab9b7f54206dddc59082f9524329727d56f5374f7b2c96eedd14099e642b525a53cec8212"
+size = 180431
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["appleskin"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
 key = "modrinth:GcWjdA9I"
 name = "malilib"
 kind = "mod"
@@ -161,6 +270,28 @@ roots = ["item-scroller"]
 required = ["modrinth:GcWjdA9I"]
 incompatible = []
 optional = []
+
+[[targets.client.packages]]
+key = "modrinth:LQ3K71Q1"
+name = "dynamic-fps"
+kind = "mod"
+project = "LQ3K71Q1"
+version = "OmooUgIq"
+version_number = "3.11.11"
+url = "https://cdn.modrinth.com/data/LQ3K71Q1/versions/OmooUgIq/dynamic-fps-3.11.11%2Bminecraft-26.4.0-fabric.jar"
+filename = "dynamic-fps-3.11.11+minecraft-26.4.0-fabric.jar"
+sha512 = "6939aea85bd6d643737c1b301359e8db23e561f8d76e225ff3e7d5673cbdcf52d5c6e16c9866a516203eef77685aed28d19ac172cab640022ab3bad017ce640c"
+size = 189539
+default_sides = ["client"]
+roots = ["dynamic-fps"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "9s6osm5g"
+
+[[targets.client.packages.optional]]
+project = "mOgUt4GM"
 
 [[targets.client.packages]]
 key = "modrinth:NNAgCjsB"
@@ -219,6 +350,31 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:PtjYWJkn"
+name = "sodium-extra"
+kind = "mod"
+project = "PtjYWJkn"
+version = "tYzJ2H4y"
+version_number = "mc26.4.1-0.9.10+fabric"
+url = "https://cdn.modrinth.com/data/PtjYWJkn/versions/tYzJ2H4y/sodium-extra-fabric-0.9.10%2Bmc26.4.1.jar"
+filename = "sodium-extra-fabric-0.9.10+mc26.4.1.jar"
+sha512 = "dadfdc81397fdf105a86660021f61a0c61fa92b3ffca4353926326a963be73ca28c4315348ccfab95653235596d16b29f42912a74035bf4c109dab4f686c93cc"
+size = 549467
+default_sides = ["client"]
+roots = ["sodium-extra"]
+required = ["modrinth:AANobbMI"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "Bh37bMuy"
+
+[[targets.client.packages.optional]]
+project = "EE4vxUHj"
+
+[[targets.client.packages.optional]]
+project = "YL57xq9U"
+
+[[targets.client.packages]]
 key = "modrinth:TQTTVgYE"
 name = "carpet"
 kind = "mod"
@@ -251,6 +407,25 @@ roots = ["minihud"]
 required = ["modrinth:GcWjdA9I"]
 incompatible = []
 optional = []
+
+[[targets.client.packages]]
+key = "modrinth:Wb5oqrBJ"
+name = "chat-heads"
+kind = "mod"
+project = "Wb5oqrBJ"
+version = "m4bPmUZV"
+version_number = "1.3.5"
+url = "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/m4bPmUZV/chat_heads-1.3.5-fabric-26.4.jar"
+filename = "chat_heads-1.3.5-fabric-26.4.jar"
+sha512 = "5c49dda65b2dcee885fa3dd938ff9008a3ff6fa1a237f9c84f1ed7967e612a6941b1f56f386c638619d09ff1e0cfc27e562c1729d00f118500008855bf092fa3"
+size = 99384
+default_sides = ["client"]
+roots = ["chat-heads"]
+required = []
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "9s6osm5g"
 
 [[targets.client.packages]]
 key = "modrinth:YL57xq9U"
@@ -307,6 +482,26 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:gvQqBUqZ"
+name = "lithium"
+kind = "mod"
+project = "gvQqBUqZ"
+version = "8yeb3Imo"
+version_number = "mc26.4-0.27.1-fabric"
+url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/8yeb3Imo/lithium-fabric-0.27.1%2Bmc26.4.jar"
+filename = "lithium-fabric-0.27.1+mc26.4.jar"
+sha512 = "fa48f8b2626f7186eb8764dd29e946f489e0b158696e69e1626a204b0036d1d95964f50f774ab18097ed4b71ffeafd6b9d1b1fb8ca10eaa1eec10d1ca2b2599a"
+size = 926695
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["lithium"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
 key = "modrinth:mOgUt4GM"
 name = "modmenu"
 kind = "mod"
@@ -327,6 +522,28 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:nvQzSEkH"
+name = "jade"
+kind = "mod"
+project = "nvQzSEkH"
+version = "cyoM09gp"
+version_number = "26.4.3+fabric"
+url = "https://cdn.modrinth.com/data/nvQzSEkH/versions/cyoM09gp/Jade-mc26.4-Fabric-26.4.3.jar"
+filename = "Jade-mc26.4-Fabric-26.4.3.jar"
+sha512 = "19d926399b032eaf48128f0ab16361465d4c7b8374dabd1a3beeaed115c684b9b5580f0f31cc7777a96039ebafdc8d1c183c9560223317b60a3fc439b4b44d5e"
+size = 1117821
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["jade"]
+required = ["modrinth:P7dR8mSH"]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "u6dRKJwZ"
+
+[[targets.client.packages]]
 key = "modrinth:t5wuYk45"
 name = "tweakeroo"
 kind = "mod"
@@ -340,6 +557,43 @@ size = 711188
 default_sides = ["client"]
 roots = ["tweakeroo"]
 required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:uXXizFIs"
+name = "ferrite-core"
+kind = "mod"
+project = "uXXizFIs"
+version = "d5ddUdiB"
+version_number = "9.0.0-fabric"
+url = "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+filename = "ferritecore-9.0.0-fabric.jar"
+sha512 = "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+size = 72677
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["ferrite-core"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "url:flashback"
+name = "flashback"
+kind = "mod"
+url = "https://cdn.modrinth.com/data/4das1Fjq/versions/x7BfcoDE/Flashback-0.50.0-for-MC26.4.jar"
+filename = "Flashback-0.50.0-for-MC26.4.jar"
+sha512 = "d7fb63e52d631b323e70cb9374e52948f6967c1a50d1032fa63ca70f498ad1d18669e2b4224277d9f130adeb66e84d08200c286589bac26bea8f5c8931f81701"
+size = 201076782
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["flashback"]
+required = []
 incompatible = []
 optional = []
 

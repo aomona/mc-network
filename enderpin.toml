@@ -44,6 +44,47 @@ kind = "mod"
 modrinth = "sodium"
 kind = "mod"
 
+[groups.client.packages.ferrite-core]
+modrinth = "ferrite-core"
+kind = "mod"
+
+[groups.client.packages.lithium]
+modrinth = "lithium"
+kind = "mod"
+
+[groups.client.packages.sodium-extra]
+modrinth = "sodium-extra"
+kind = "mod"
+
+[groups.client.packages.reeses-sodium-options]
+modrinth = "reeses-sodium-options"
+kind = "mod"
+
+[groups.client.packages.dynamic-fps]
+modrinth = "dynamic-fps"
+kind = "mod"
+
+[groups.client.packages.jade]
+modrinth = "jade"
+kind = "mod"
+
+[groups.client.packages.appleskin]
+modrinth = "appleskin"
+kind = "mod"
+
+[groups.client.packages.chat-heads]
+modrinth = "chat-heads"
+kind = "mod"
+
+[groups.client.packages.continuity]
+modrinth = "continuity"
+kind = "mod"
+
+[groups.client.packages.flashback]
+kind = "mod"
+prerelease = false
+url = "https://cdn.modrinth.com/data/4das1Fjq/versions/x7BfcoDE/Flashback-0.50.0-for-MC26.4.jar"
+
 [groups.client.packages.iris]
 modrinth = "iris"
 kind = "mod"
