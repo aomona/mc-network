@@ -53,6 +53,28 @@
       {{ service.get('state') == 'running' and service.get('status') == 'enabled'
          and installed | enderpin_installed_matches(source, enderpin_binary_sha256, unit, generated) }}
   no_log: true
-- name: Stage only instances that need validation or repair
-  ansible.builtin.include_tasks: prepare.yml
+- name: Queue an isolated worker for this instance
   when: not skip_stage
+  vars:
+    worker: "stage_{{ inventory_hostname }}_{{ instance.name }}"
+  block:
+    - name: Keep per-instance facts separate while delegating to the real host
+      ansible.builtin.add_host:
+        name: "{{ worker }}"
+        groups: enderpin_workers
+        stage_host: "{{ inventory_hostname }}"
+        instance: "{{ instance }}"
+        source: "{{ source }}"
+        reuse_binary: "{{ reuse_binary }}"
+        installed_files: "{{ enderpin_installed.get(instance.name, {}).get('files', {}) }}"
+        enderpin_staged: []
+        enderpin_root: "{{ enderpin_root }}"
+        enderpin_binary: "{{ enderpin_binary }}"
+        enderpin_binary_version: "{{ enderpin_binary_version }}"
+        enderpin_binary_sha256: "{{ enderpin_binary_sha256 }}"
+        enderpin_backends: "{{ enderpin_backends | default({}) }}"
+        enderpin_try: "{{ enderpin_try | default([]) }}"
+        discord_console: "{{ discord_console | default(false) }}"
+      no_log: true
+    - ansible.builtin.set_fact:
+        stage_workers: "{{ stage_workers | default([]) + [worker] }}"

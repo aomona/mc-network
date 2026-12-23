@@ -4,10 +4,6 @@
   serial: 1
   any_errors_fatal: true
   vars:
-    bridge_dir: "{{ enderpin_root }}/proxy/workspace/proxy/run/plugins/aomonabridge"
-    bridge_digest: "{{ lookup('file', enderpin_source_root ~ '/bridge/dist/features.sha256') | trim }}"
-    bridge_running: "{{ ansible_facts.services.get('enderpin-proxy.service', {}).get('state') == 'running' }}"
-    changed_names: "{{ enderpin_staged | selectattr('changed', 'defined') | selectattr('changed') | map(attribute='instance.name') | list }}"
     enderpin_source_root: "{{ playbook_dir }}/../.."
   pre_tasks:
     - name: Inspect the pinned controller binary before configuration inspection
@@ -123,14 +119,59 @@
       ansible.builtin.set_fact:
         enderpin_installed: "{{ (installed_probe.stdout | from_json) if installed_probe.rc | default(1) == 0 else {} }}"
       no_log: true
-    - name: Stage the whole host before changing services or traffic rules
+    - name: Select changed instances in inventory order
+      ansible.builtin.include_tasks: stage.yml
+      loop: "{{ enderpin_instances }}"
+      loop_control:
+        loop_var: instance
+        label: "{{ instance.name }}"
+
+- name: Prepare isolated workspaces concurrently
+  hosts: enderpin_workers
+  gather_facts: false
+  become: true
+  strategy: free
+  vars:
+    instance_root: "{{ enderpin_root }}/{{ instance.name }}"
+    instance_user: "ep_{{ instance.name }}"
+  tasks:
+    - name: Validate one candidate without changing live services
+      delegate_to: "{{ stage_host }}"
       block:
-        - name: Validate and stage every instance
-          ansible.builtin.include_tasks: stage.yml
-          loop: "{{ enderpin_instances }}"
-          loop_control:
-            loop_var: instance
-            label: "{{ instance.name }}"
+        - ansible.builtin.include_tasks: prepare.yml
+        - ansible.builtin.set_fact:
+            stage_ok: true
+      rescue:
+        - ansible.builtin.set_fact:
+            stage_ok: false
+
+- name: Apply validated workspaces in inventory order
+  hosts: minecraft
+  become: true
+  gather_facts: false
+  serial: 1
+  any_errors_fatal: true
+  vars:
+    bridge_dir: "{{ enderpin_root }}/proxy/workspace/proxy/run/plugins/aomonabridge"
+    bridge_digest: "{{ lookup('file', enderpin_source_root ~ '/bridge/dist/features.sha256') | trim }}"
+    bridge_running: "{{ ansible_facts.services.get('enderpin-proxy.service', {}).get('state') == 'running' }}"
+    changed_names: "{{ enderpin_staged | selectattr('changed', 'defined') | selectattr('changed') | map(attribute='instance.name') | list }}"
+    enderpin_source_root: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Collect candidates including partially prepared directories
+      ansible.builtin.set_fact:
+        enderpin_staged: "{{ enderpin_staged + hostvars[item].enderpin_staged | default([]) }}"
+      loop: "{{ stage_workers | default([]) }}"
+      no_log: true
+    - name: Require all candidates before changing services or traffic rules
+      block:
+        - name: Refuse cutover if any worker failed or did not run
+          ansible.builtin.assert:
+            that:
+              - hostvars[item].stage_ok | default(false)
+              - hostvars[item].enderpin_staged | length == 1
+              - hostvars[item].enderpin_staged[0].changed is defined
+          loop: "{{ stage_workers | default([]) }}"
         - name: Stop and disable explicitly decommissioned services
           ansible.builtin.include_tasks: decommission.yml
           loop: "{{ enderpin_transition.decommission }}"

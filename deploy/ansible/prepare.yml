@@ -36,31 +36,44 @@
     owner: "{{ instance_user }}"
     group: "{{ instance_user }}"
     mode: '0700'
-- name: Copy manifest and lock without worlds or credentials
-  ansible.builtin.copy:
-    src: "{{ source.path }}/{{ item }}"
-    dest: "{{ staged.path }}/{{ item }}"
-    owner: "{{ instance_user }}"
-    group: "{{ instance_user }}"
-    mode: '0600'
-  loop: [enderpin.toml, enderpin.lock]
-- name: Create selected input directories
-  ansible.builtin.file:
-    path: "{{ staged.path }}/{{ item }}"
-    state: directory
-    owner: "{{ instance_user }}"
-    group: "{{ instance_user }}"
-    mode: '0700'
-  loop: "{{ source.inputs + ['shared'] }}"
-- name: Copy selected target and shared file groups
-  ansible.builtin.copy:
-    src: "{{ source.path }}/{{ item }}/"
-    dest: "{{ staged.path }}/{{ item }}/"
-    owner: "{{ instance_user }}"
-    group: "{{ instance_user }}"
-    mode: preserve
-  loop: "{{ source.inputs }}"
-  no_log: true
+- name: Allocate a private controller archive
+  delegate_to: localhost
+  become: false
+  ansible.builtin.tempfile:
+    state: file
+  register: bundle
+- name: Transfer only changed workspace inputs
+  block:
+    - name: Pack selected files and checksums on the controller
+      delegate_to: localhost
+      become: false
+      ansible.builtin.command:
+        argv: ["{{ ansible_playbook_python }}", "{{ playbook_dir }}/files/bundle.py", pack, "{{ bundle.path }}"]
+        stdin: "{{ dict(root=source.path, inputs=source.inputs, installed=installed_files) | to_json }}"
+      no_log: true
+    - name: Upload one compressed delta
+      ansible.builtin.copy:
+        src: "{{ bundle.path }}"
+        dest: "{{ staged.path }}/.inputs.zip"
+        owner: "{{ instance_user }}"
+        group: "{{ instance_user }}"
+        mode: '0600'
+    - name: Reconstruct and verify every input before rendering secrets
+      become_user: "{{ instance_user }}"
+      ansible.builtin.command:
+        argv: [python3, -I, -c, "{{ lookup('file', 'files/bundle.py') }}", unpack, "{{ staged.path }}/.inputs.zip", "{{ instance_root }}/workspace", "{{ staged.path }}"]
+        expand_argument_vars: false
+    - name: Remove the transferred archive before sync
+      ansible.builtin.file:
+        path: "{{ staged.path }}/.inputs.zip"
+        state: absent
+  always:
+    - name: Remove the controller archive
+      delegate_to: localhost
+      become: false
+      ansible.builtin.file:
+        path: "{{ bundle.path }}"
+        state: absent
 - name: Create directories for generated shared inputs
   ansible.builtin.file:
     path: "{{ staged.path }}/{{ source.target }}/files/config"

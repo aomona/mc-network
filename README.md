@@ -36,6 +36,8 @@ Java 25で `./map-id/build.sh` を実行すると両方のJARを生成し、保�
 
 本番CDでは変更対象が確定した時点で、最初の停止までの5分間を全サーバーで共有する。5分・1分・30秒前と途中参加時にゲーム内チャットで通知する。各台は表示された順に更新される。オンラインの全員が **[今すぐ再起動]** を押すと前倒しする。未投票者がいれば予定時刻まで待つ。退出で票は消え、接続者がゼロならすぐに進む。チャットのボタンは進行中の投票だけに有効で、プレイヤーが再起動処理を開始することはできない。
 
+survival・creative-flat・creative-seed の再起動時には対象のプレイヤーをロビーへ移す。ロビーが未登録の場合や8秒以内に移動できなかった場合は切断する。ロビー自体の再起動ではロビーのプレイヤー、プロキシの再起動では全員が切断される。
+
 手動メンテナンスは手元から `./deploy/restart.sh survival`、複数台なら `./deploy/restart.sh creative_flat creative_seed`。ほかに `lobby`、`proxy` を指定可能。SSHとsudoが必要。同じ予告・投票を行い、対象の接続者に再起動を知らせてsystemdで順に再起動する。CDと同時に実行しない。OCIの強制再起動・直接のsystemctl・ゲーム内stopはこの手順を通らない。
 
 ## Velocityの機能更新
@@ -129,7 +131,7 @@ cd deploy/ansible
 - SSH は **CD専用鍵**（GitHub secret `ENDERPIN_SSH_KEY`。サーバーの `authorized_keys` には `restrict` 付きで登録済み）。ローカルコピー: `~/.enderpin-cd/ssh/enderpin_cd_ed25519`
 - GitHub Secrets: `ENDERPIN_VAULT`（暗号化vault.yml全文）/ `ENDERPIN_VAULT_PASSWORD` / `ENDERPIN_SSH_KEY`。Vars: `ENDERPIN_SECRET_REVISION`（vaultをローテーションしたら更新）/ `ENDERPIN_MANAGE_VPN=false`
 - `minecraft-production` environment は承認者なし＝pushで即デプロイ。手動承認を挟みたくなったら required reviewers を追加する
-- plan で入力に変更がなければ deploy を省略。変更があれば実機の管理ファイルを一括照合し、差分があるか照合できない台のみステージングする。対象別の設定・lock・配布ファイル・バイナリ・systemd unit に差分がある台だけ再起動する。
+- plan で入力に変更がなければ deploy を省略。変更があれば実機の管理ファイルを一括照合し、差分があるか照合できない台のみ並列でステージングする。各台の入力は圧縮してまとめて転送し、実機と同じファイルは現地でコピーする。全ファイルの SHA-256 と全台の準備結果を確認してから順番に切り替える。対象別の設定・lock・配布ファイル・バイナリ・systemd unit に差分がある台だけ再起動する。
 - Macから手動デプロイする場合は override inventory `~/.enderpin-cd/inventory-mac.yml`（darwin-arm64 inspector ピン）を使う: `ansible-playbook -i ~/.enderpin-cd/inventory-mac.yml deploy.yml ...`
 
 ### ゲームを止めずにEnderpinだけ更新する
