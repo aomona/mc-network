@@ -24,6 +24,10 @@ kind = "mod"
 modrinth = "carpet"
 kind = "mod"
 
+[groups.backend.packages.servux]
+modrinth = "servux"
+kind = "mod"
+
 # クリエイティブ専用（26.4.1対応のFabric版はベータ）
 [groups.creative.packages.worldedit]
 modrinth = "worldedit"

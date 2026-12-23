@@ -762,7 +762,7 @@ incompatible = []
 optional = []
 
 [targets.creative-flat]
-fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
+fingerprint = "aba9546f8ff9d12f046fb800af20a7cafd6d3c09135955b97b06a354542de044697c0daef9d88d6a407c3f581e1cf232cc40ca1e705a2785d3ff8d272ccdffa5"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -788,6 +788,11 @@ prerelease = false
 
 [targets.creative-flat.requests.lithium]
 modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[targets.creative-flat.requests.servux]
+modrinth = "servux"
 kind = "mod"
 prerelease = false
 
@@ -908,8 +913,25 @@ required = []
 incompatible = []
 optional = []
 
+[[targets.creative-flat.packages]]
+key = "modrinth:zQhsx8KF"
+name = "servux"
+kind = "mod"
+project = "zQhsx8KF"
+version = "ktzhKzo4"
+version_number = "0.13.1"
+url = "https://cdn.modrinth.com/data/zQhsx8KF/versions/ktzhKzo4/servux-fabric-26.4.1-0.13.1.jar"
+filename = "servux-fabric-26.4.1-0.13.1.jar"
+sha512 = "43f53ea8b8cc380a9ac7a76b8816bc9d6bd9d1e3ec9fc507337e64389e2424ac484953a138ce7ffdb60918d8b440c86230b46349ca9cb6bf358be8cba2aabc6d"
+size = 969840
+default_sides = ["server"]
+roots = ["servux"]
+required = []
+incompatible = []
+optional = []
+
 [targets.creative-seed]
-fingerprint = "d08431ae6a1dc8a5cb4216c2fd9d52709b455d579e6067311a4e80d9d1d7e2f392145026101278503031e0d75a8359124873f3c913b32303b8984957f988d7fe"
+fingerprint = "aba9546f8ff9d12f046fb800af20a7cafd6d3c09135955b97b06a354542de044697c0daef9d88d6a407c3f581e1cf232cc40ca1e705a2785d3ff8d272ccdffa5"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -935,6 +957,11 @@ prerelease = false
 
 [targets.creative-seed.requests.lithium]
 modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[targets.creative-seed.requests.servux]
+modrinth = "servux"
 kind = "mod"
 prerelease = false
 
@@ -1055,6 +1082,23 @@ required = []
 incompatible = []
 optional = []
 
+[[targets.creative-seed.packages]]
+key = "modrinth:zQhsx8KF"
+name = "servux"
+kind = "mod"
+project = "zQhsx8KF"
+version = "ktzhKzo4"
+version_number = "0.13.1"
+url = "https://cdn.modrinth.com/data/zQhsx8KF/versions/ktzhKzo4/servux-fabric-26.4.1-0.13.1.jar"
+filename = "servux-fabric-26.4.1-0.13.1.jar"
+sha512 = "43f53ea8b8cc380a9ac7a76b8816bc9d6bd9d1e3ec9fc507337e64389e2424ac484953a138ce7ffdb60918d8b440c86230b46349ca9cb6bf358be8cba2aabc6d"
+size = 969840
+default_sides = ["server"]
+roots = ["servux"]
+required = []
+incompatible = []
+optional = []
+
 [targets.lobby]
 fingerprint = "7d56b43c7bad954af5f3f6a48c6031ebdeae6ad5a36e1e12b5379b72a77f8bdef3fe444881bc229c4715bf3e9413597c1f3e82050bda36288bde5af162a2bf1d"
 minecraft = "26.4.1"
@@ -1072,7 +1116,7 @@ packages = []
 [targets.proxy.requests]
 
 [targets.survival]
-fingerprint = "ce735d20cb28033ee360fe05f5111bb91d60106db6d0c099e9aed01b535823f235fa11b0358cc28dacf5ed71ae0e9093768054eb348ec8f21dfc00cf0c6274e9"
+fingerprint = "d47b6fcdee6b8aba51efdfafa5a660f149eb3f6e5fc6bfe5a192f1173a18d5da8acae826321cf89bc894eb9d61a101c94730160fda382fe0a400bb6069ce12e3"
 minecraft = "26.4.1"
 loader = "fabric"
 
@@ -1098,6 +1142,11 @@ prerelease = false
 
 [targets.survival.requests.lithium]
 modrinth = "lithium"
+kind = "mod"
+prerelease = false
+
+[targets.survival.requests.servux]
+modrinth = "servux"
 kind = "mod"
 prerelease = false
 
@@ -1191,6 +1240,23 @@ default_sides = [
     "server",
 ]
 roots = ["ferrite-core"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.survival.packages]]
+key = "modrinth:zQhsx8KF"
+name = "servux"
+kind = "mod"
+project = "zQhsx8KF"
+version = "ktzhKzo4"
+version_number = "0.13.1"
+url = "https://cdn.modrinth.com/data/zQhsx8KF/versions/ktzhKzo4/servux-fabric-26.4.1-0.13.1.jar"
+filename = "servux-fabric-26.4.1-0.13.1.jar"
+sha512 = "43f53ea8b8cc380a9ac7a76b8816bc9d6bd9d1e3ec9fc507337e64389e2424ac484953a138ce7ffdb60918d8b440c86230b46349ca9cb6bf358be8cba2aabc6d"
+size = 969840
+default_sides = ["server"]
+roots = ["servux"]
 required = []
 incompatible = []
 optional = []
