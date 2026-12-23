@@ -16,6 +16,37 @@ final class Maintenance {
     private String completed;
     private long closingUntil;
     private String closing;
+    private String drainId;
+    private long drainDeadline;
+
+    // Never block the proxy scheduler or hold the lock while waiting for preConnect.
+    private boolean drain(String id, String target) {
+        boolean start = !id.equals(drainId);
+        if (start) {
+            drainId = id;
+            drainDeadline = System.nanoTime() + 8_000_000_000L;
+        }
+        closing = target;
+        closingUntil = System.nanoTime() + 10_000_000_000L;
+        var lobby = proxy.getServer("lobby");
+        boolean waiting = false;
+        for (var player : proxy.getAllPlayers()) {
+            if (!player.isActive()) continue;
+            if (!target.equals("proxy") && player.getCurrentServer()
+                    .map(c -> !target.equals(c.getServerInfo().getName())).orElse(true)) continue;
+            if (target.equals("proxy") || target.equals("lobby") || lobby.isEmpty()
+                    || System.nanoTime() >= drainDeadline) {
+                player.disconnect(Bridge.RESTART);
+            } else {
+                if (start) {
+                    player.sendMessage(Component.text("サーバーの再起動のためロビーへ移動します。", NamedTextColor.YELLOW));
+                    player.createConnectionRequest(lobby.get()).connect();
+                }
+                waiting = true;
+            }
+        }
+        return !waiting;
+    }
 
     Maintenance(ProxyServer proxy, Path dir) {
         this.proxy = proxy;
@@ -62,13 +93,7 @@ final class Maintenance {
         if (args.length != 3 || !args[0].matches("[a-f0-9]{32}") || args[0].equals(completed)) return;
         long now = System.nanoTime() / 1_000_000_000L;
         if (args[1].equals("drain")) {
-            closing = args[2];
-            closingUntil = System.nanoTime() + 10_000_000_000L;
-            for (var player : proxy.getAllPlayers()) {
-                if (closing.equals("proxy") || player.getCurrentServer()
-                        .map(c -> closing.equals(c.getServerInfo().getName())).orElse(false))
-                    player.disconnect(Bridge.RESTART);
-            }
+            if (!drain(args[0], args[2])) return;
         } else if (args[1].equals("wait")) {
             if (vote == null || !vote.id.equals(args[0])) vote = new RestartVote(args[0], args[2], now);
             Map<UUID,Player> players = new HashMap<>();
