@@ -184,7 +184,7 @@ profile = "fabric-backend"
 [targets.creative-flat]
 profile = "fabric-backend"
 groups = ["backend", "creative"]
-memory_mib = 1024
+memory_mib = 2560
 
 [targets.creative-seed]
 profile = "fabric-backend"

@@ -17,7 +17,7 @@ Velocity プロキシの背後にゲームサーバーを並べる構成: サバ
 
 - **シード値**: `1437543890183167021`（survival と creative-seed で共通）
 - Velocity の `[servers]` 名: `survival` / `creative_flat` / `creative_seed`
-- ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / lobby 512 / survival 1536 / creative-flat 1024 / creative-seed 1536 MiB）
+- ホストは 2vCPU / 10GB RAM のためメモリは控えめ（proxy 512 / lobby 512 / survival 1536 / creative-flat 2560 / creative-seed 1536 MiB）
 - firewalld: public ゾーンで `25575/tcp` を開放。既存calcite用に rich rule `10.77.0.1 → 25565` を維持
 - OCI セキュリティリスト（Default Security List for mona）に TCP 25575 from 0.0.0.0/0 を追加済み（OCI CLIで適用）
 - SELinux: `/srv/enderpin` ツリーに `usr_t` ラベルを付与済み（`/srv` のデフォルト `var_t` ではサービスから実行できない）
@@ -102,6 +102,8 @@ enderpin run --target client --connect <プロキシのアドレス>:25575
 ```
 gamerule spawn_mobs false    # creative-flat に設定済み・world/data/minecraft/game_rules.dat に保存済み（CI再デプロイ後も保持を確認）
 ```
+
+creative-flat は高速飛行やGC停止後の巻き戻しを防ぐため、移動チェックも無効にしている（`gamerule player_movement_check false`）。
 
 構造物なしは `generate-structures=false`（ワールド生成設定。gameruleには構造物生成の項目はない）で対応済み。creative-seed にも同じgameruleを適用する場合は同様に `gamerule spawn_mobs false` を実行
 
