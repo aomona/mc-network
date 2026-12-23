@@ -36,7 +36,7 @@ Java 25で `./map-id/build.sh` を実行すると両方のJARを生成し、保�
 
 本番CDでは変更対象が確定した時点で、最初の停止までの5分間を全サーバーで共有する。5分・1分・30秒前と途中参加時にゲーム内チャットで通知する。各台は表示された順に更新される。オンラインの全員が **[今すぐ再起動]** を押すと前倒しする。未投票者がいれば予定時刻まで待つ。退出で票は消え、接続者がゼロならすぐに進む。チャットのボタンは進行中の投票だけに有効で、プレイヤーが再起動処理を開始することはできない。
 
-手動メンテナンスは手元から `./deploy/restart.sh survival`、複数台なら `./deploy/restart.sh creative_flat creative_seed`。ほかに `lobby`、`proxy` を指定可能。SSHとsudoが必要。同じ予告・投票を行い、対象の接続者に再接続案内を出してsystemdで順に再起動する。CDと同時に実行しない。OCIの強制再起動・直接のsystemctl・ゲーム内stopはこの手順を通らない。
+手動メンテナンスは手元から `./deploy/restart.sh survival`、複数台なら `./deploy/restart.sh creative_flat creative_seed`。ほかに `lobby`、`proxy` を指定可能。SSHとsudoが必要。同じ予告・投票を行い、対象の接続者に再起動を知らせてsystemdで順に再起動する。CDと同時に実行しない。OCIの強制再起動・直接のsystemctl・ゲーム内stopはこの手順を通らない。
 
 ## Velocityの機能更新
 

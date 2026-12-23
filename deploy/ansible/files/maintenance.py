@@ -34,11 +34,11 @@ def bootstrap(dir, action, targets):
         for seconds, label in [(300, "5分"), (60, "1分"), (30, "30秒")]:
             time.sleep(max(0, until-time.monotonic()-seconds))
             for name in BACKENDS:
-                run(name, f"say 【再起動】{label}後に再起動します。しばらくしてから再接続してください。")
+                run(name, f"say 【再起動】{label}後に再起動します。")
         time.sleep(max(0, until-time.monotonic()))
     else:
         for name in (BACKENDS if "proxy" in targets else targets):
-            run(name, "kick @a サーバーを再起動しています。しばらくしてから、もう一度接続してください。")
+            run(name, "kick @a サーバーを再起動しています。")
 
 
 def request(dir, action, targets):

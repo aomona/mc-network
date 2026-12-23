@@ -23,7 +23,7 @@ import com.velocitypowered.api.event.player.ServerPostConnectEvent;
 import com.velocitypowered.api.event.connection.DisconnectEvent;
 
 public final class Bridge {
-    public static final Component RESTART = Component.text("サーバーを再起動しています。\nしばらくしてから、もう一度接続してください。", NamedTextColor.YELLOW);
+    public static final Component RESTART = Component.text("サーバーを再起動しています。", NamedTextColor.YELLOW);
     private final ProxyServer proxy;
     private final Logger log;
     private final Path dir;
