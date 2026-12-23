@@ -1,0 +1,49 @@
+{
+  "Hotkeys": {
+    "addSelectionBox": {
+      "keys": "K,A"
+    },
+    "layerModeNext": {
+      "keys": "K,PAGE_UP"
+    },
+    "layerModePrevious": {
+      "keys": "K,PAGE_DOWN"
+    },
+    "openGuiMainMenu": {
+      "keys": "K"
+    },
+    "openGuiMaterialList": {
+      "keys": "K,L"
+    },
+    "openGuiSchematicPlacements": {
+      "keys": "K,P"
+    },
+    "openGuiSchematicVerifier": {
+      "keys": "K,V"
+    },
+    "openGuiSelectionManager": {
+      "keys": "K,S"
+    },
+    "openGuiSettings": {
+      "keys": "K,C"
+    },
+    "pickBlockToggle": {
+      "keys": "K,MOUSE_MIDDLE"
+    },
+    "rerenderSchematic": {
+      "keys": "F3,K"
+    },
+    "selectionModeCycle": {
+      "keys": "LEFT_CONTROL,K"
+    },
+    "toggleAllRendering": {
+      "keys": "K,R"
+    },
+    "toggleSchematicRendering": {
+      "keys": "K,G"
+    },
+    "toolEnabledToggle": {
+      "keys": "K,T"
+    }
+  }
+}

@@ -80,6 +80,26 @@ kind = "mod"
 modrinth = "continuity"
 kind = "mod"
 
+[groups.client.packages.techutils]
+modrinth = "techutils"
+kind = "mod"
+
+[groups.client.packages.tweakermore]
+modrinth = "tweakermore"
+kind = "mod"
+
+[groups.client.packages.rrls]
+modrinth = "rrls"
+kind = "mod"
+
+[groups.client.packages.3dskinlayers]
+modrinth = "3dskinlayers"
+kind = "mod"
+
+[groups.client.packages.inventory-profiles-next]
+modrinth = "inventory-profiles-next"
+kind = "mod"
+
 [groups.client.packages.flashback]
 kind = "mod"
 prerelease = false

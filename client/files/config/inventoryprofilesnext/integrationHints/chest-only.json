@@ -1,0 +1,94 @@
+{
+  "net.minecraft.client.gui.screens.inventory.AnvilScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.BeaconScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.BlastFurnaceScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.BrewingStandScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.CartographyTableScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.CrafterScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.CraftingScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.DispenserScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.EnchantmentScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.FurnaceScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.GrindstoneScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.HopperScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.HorseInventoryScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.JukeboxScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.LecternScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.LoomScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.MerchantScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.NautilusInventoryScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.SmithingScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.SmokerScreen": {
+    "force": true,
+    "ignore": true
+  },
+  "net.minecraft.client.gui.screens.inventory.StonecutterScreen": {
+    "force": true,
+    "ignore": true
+  }
+}

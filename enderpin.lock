@@ -1,9 +1,14 @@
 format = 4
 
 [targets.client]
-fingerprint = "5105ec533b064df67c24676161c30185ef4c0fc57b3b11f116e8e6c76be3cd313814708faee778f28100a20a0212fc1a9b2b31e2b15536ec26d7d2757c77cb8d"
+fingerprint = "1ee9af87bd047908349d8780e4270102664cf3c45538ebe0b29d0ba47273c24a32a91515ef9c9ea037a4ed8a77361db5ddc03a6a16149a73166fe284ca3e5969"
 minecraft = "26.4.1"
 loader = "fabric"
+
+[targets.client.requests.3dskinlayers]
+modrinth = "3dskinlayers"
+kind = "mod"
+prerelease = false
 
 [targets.client.requests.appleskin]
 modrinth = "appleskin"
@@ -55,6 +60,11 @@ modrinth = "immediatelyfast"
 kind = "mod"
 prerelease = false
 
+[targets.client.requests.inventory-profiles-next]
+modrinth = "inventory-profiles-next"
+kind = "mod"
+prerelease = false
+
 [targets.client.requests.iris]
 modrinth = "iris"
 kind = "mod"
@@ -100,6 +110,11 @@ modrinth = "reeses-sodium-options"
 kind = "mod"
 prerelease = false
 
+[targets.client.requests.rrls]
+modrinth = "rrls"
+kind = "mod"
+prerelease = false
+
 [targets.client.requests.sodium]
 modrinth = "sodium"
 kind = "mod"
@@ -107,6 +122,16 @@ prerelease = false
 
 [targets.client.requests.sodium-extra]
 modrinth = "sodium-extra"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.techutils]
+modrinth = "techutils"
+kind = "mod"
+prerelease = false
+
+[targets.client.requests.tweakermore]
+modrinth = "tweakermore"
 kind = "mod"
 prerelease = false
 
@@ -238,6 +263,23 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:GBeCx05I"
+name = "tweakermore"
+kind = "mod"
+project = "GBeCx05I"
+version = "1uACeD3D"
+version_number = "v3.35.0-mc26.4.1"
+url = "https://cdn.modrinth.com/data/GBeCx05I/versions/1uACeD3D/tweakermore-v3.35.0-mc26.4.1.jar"
+filename = "tweakermore-v3.35.0-mc26.4.1.jar"
+sha512 = "3ea8b24f3ba6d32430c81881e27a7fd6c003abf99fab958756bc1f74c995f23d5d092208070485eeb8c7ad4560fd3a7498b1e890f49fe25ab1031b1d385a60d5"
+size = 1085995
+default_sides = ["client"]
+roots = ["tweakermore"]
+required = ["modrinth:GcWjdA9I"]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
 key = "modrinth:GcWjdA9I"
 name = "malilib"
 kind = "mod"
@@ -250,6 +292,26 @@ sha512 = "34db76420cf13c4fdd1bf5f6e4fbf135af2773f2e0a601364c4a1729e129572b134c19
 size = 2165072
 default_sides = ["client"]
 roots = ["malilib"]
+required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:Ha28R6CL"
+name = "fabric-language-kotlin"
+kind = "mod"
+project = "Ha28R6CL"
+version = "5gm6MHc3"
+version_number = "1.14.4+kotlin.2.5.0"
+url = "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar"
+filename = "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar"
+sha512 = "abba59557a24f1a8d01d5d34106bea4ab3af5e20a3329ca09ec838247105eacdcadf8c6bbf8c94a7849623df6b28efab17dd6fbe3729a57c83af982db6e9aac7"
+size = 8344584
+default_sides = [
+    "client",
+    "server",
+]
+roots = []
 required = []
 incompatible = []
 optional = []
@@ -328,6 +390,29 @@ incompatible = []
 
 [[targets.client.packages.optional]]
 project = "gF3BGWvG"
+
+[[targets.client.packages]]
+key = "modrinth:O7RBXm3n"
+name = "inventory-profiles-next"
+kind = "mod"
+project = "O7RBXm3n"
+version = "Nyufk2lE"
+version_number = "fabric-26.4-2.3.9"
+url = "https://cdn.modrinth.com/data/O7RBXm3n/versions/Nyufk2lE/InventoryProfilesNext-fabric-26.4-2.3.9.jar"
+filename = "InventoryProfilesNext-fabric-26.4-2.3.9.jar"
+sha512 = "e69e056a255e50522fcb1d991f96363a0eb7fb29270dd35c58ae8beaa33f2773ed788b89b0cb04705e62a1affb7e034fc25a0b61d07778a27ee35354d928beb6"
+size = 1488113
+default_sides = ["client"]
+roots = ["inventory-profiles-next"]
+required = [
+    "modrinth:Ha28R6CL",
+    "modrinth:P7dR8mSH",
+    "modrinth:onSQdWhM",
+]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "mOgUt4GM"
 
 [[targets.client.packages]]
 key = "modrinth:P7dR8mSH"
@@ -445,6 +530,25 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:ZP7xHXtw"
+name = "rrls"
+kind = "mod"
+project = "ZP7xHXtw"
+version = "GUKfzL0X"
+version_number = "5.3.0+mc26.4.1"
+url = "https://cdn.modrinth.com/data/ZP7xHXtw/versions/GUKfzL0X/rrls-5.3.0%2Bmc.26.4.1.jar"
+filename = "rrls-5.3.0+mc.26.4.1.jar"
+sha512 = "04f8dfc82fc546835fd1b7d7ef41cf5748268ab29c9111acbf52c131c7fdcfc5a9ab333caf59c3c9f4ba98b38702b55273651ccba7c9bf3b084634737c5af732"
+size = 116266
+default_sides = ["client"]
+roots = ["rrls"]
+required = []
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "ohNO6lps"
+
+[[targets.client.packages]]
 key = "modrinth:bEpr0Arc"
 name = "litematica"
 kind = "mod"
@@ -502,6 +606,29 @@ incompatible = []
 optional = []
 
 [[targets.client.packages]]
+key = "modrinth:hNoAJSm7"
+name = "techutils"
+kind = "mod"
+project = "hNoAJSm7"
+version = "MawzOhR8"
+version_number = "0.8.5+26.4.1"
+url = "https://cdn.modrinth.com/data/hNoAJSm7/versions/MawzOhR8/techutils-0.8.5%2B26.4.1.jar"
+filename = "techutils-0.8.5+26.4.1.jar"
+sha512 = "dfe4aa78e47e26228afd1a32cdf3b157dafab2708ab935574e36e319a528b57425f9ae26de31e62ab6c791e78ff189e426962174774b873e59895c850bb8d807"
+size = 161428
+default_sides = ["client"]
+roots = ["techutils"]
+required = [
+    "modrinth:GcWjdA9I",
+    "modrinth:bEpr0Arc",
+]
+incompatible = []
+
+[[targets.client.packages.optional]]
+project = "1u6JkXh5"
+version = "Fgorsc3u"
+
+[[targets.client.packages]]
 key = "modrinth:mOgUt4GM"
 name = "modmenu"
 kind = "mod"
@@ -544,6 +671,26 @@ incompatible = []
 project = "u6dRKJwZ"
 
 [[targets.client.packages]]
+key = "modrinth:onSQdWhM"
+name = "libipn"
+kind = "mod"
+project = "onSQdWhM"
+version = "wOBBq4h9"
+version_number = "fabric-26.4-6.10.0"
+url = "https://cdn.modrinth.com/data/onSQdWhM/versions/wOBBq4h9/libIPN-fabric-26.4-6.10.0.jar"
+filename = "libIPN-fabric-26.4-6.10.0.jar"
+sha512 = "5d1c6877fcbaa95189576a2f3e21a3170a393ae550b7a038198b34b40703fee8d27860d4b39e1a41906e36e99861e84408bf4bb514c6279de15afae83b0b6d7d"
+size = 649624
+default_sides = ["client"]
+roots = []
+required = [
+    "modrinth:Ha28R6CL",
+    "modrinth:P7dR8mSH",
+]
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
 key = "modrinth:t5wuYk45"
 name = "tweakeroo"
 kind = "mod"
@@ -577,6 +724,23 @@ default_sides = [
 ]
 roots = ["ferrite-core"]
 required = []
+incompatible = []
+optional = []
+
+[[targets.client.packages]]
+key = "modrinth:zV5r3pPn"
+name = "3dskinlayers"
+kind = "mod"
+project = "zV5r3pPn"
+version = "FkP6Rsat"
+version_number = "1.12.0"
+url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/FkP6Rsat/skinlayers3d-fabric-1.12.0-mc26.4.jar"
+filename = "skinlayers3d-fabric-1.12.0-mc26.4.jar"
+sha512 = "808a7ae614e520031173907ba07765061f780d340feee845aa32f27bcec6b91f176a2ccfba26a5286f19bb602d7b58c720bd827e4bf53a57262efe7b948ce538"
+size = 1897375
+default_sides = ["client"]
+roots = ["3dskinlayers"]
+required = ["modrinth:P7dR8mSH"]
 incompatible = []
 optional = []
 
