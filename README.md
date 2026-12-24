@@ -72,6 +72,7 @@ Java 25で `./build-plugins.sh` を実行する。常駐JARはVelocityのイベ�
 
 ## MOD構成
 
+- **creative-flat 限定**: [Axiom](https://modrinth.com/mod/axiom)（Fabric版・クライアント側任意導入で高速ブロック配置転送・スキーマティック貼り付けに対応）
 - **creative-flat / creative-seed 限定**: [WorldEdit 7.4.7-beta-01](https://modrinth.com/plugin/worldedit/version/Fgorsc3u)（Fabric版）
 - **Fabricサーバー共通**: fabric-api, lithium, ferrite-core, carpet, [Servux](https://modrinth.com/mod/servux), Aomona Map ID, fabricproxy-lite（Velocity転送に必須）
 - **クライアント**: fabric-api, carpet, sodium, iris, immediatelyfast, entityculling, modmenu（beta）、xaeros-minimap, xaeros-world-map、masa mods（malilib, tweakeroo, item-scroller, litematica, minihud）

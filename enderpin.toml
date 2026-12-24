@@ -186,6 +186,10 @@ profile = "fabric-backend"
 groups = ["backend", "creative"]
 memory_mib = 2560
 
+[targets.creative-flat.packages.axiom]
+modrinth = "axiom"
+kind = "mod"
+
 [targets.creative-seed]
 profile = "fabric-backend"
 groups = ["backend", "creative"]

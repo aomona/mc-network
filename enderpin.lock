@@ -762,9 +762,14 @@ incompatible = []
 optional = []
 
 [targets.creative-flat]
-fingerprint = "aba9546f8ff9d12f046fb800af20a7cafd6d3c09135955b97b06a354542de044697c0daef9d88d6a407c3f581e1cf232cc40ca1e705a2785d3ff8d272ccdffa5"
+fingerprint = "f4f0755c6ad0fa6657f605d6b3d1cf748f2739ae37d751f50fc889a9f57be16df5a27746acf1aed14c712c069107aa43f72ed0d10cd385c3b7277bd7739f32a2"
 minecraft = "26.4.1"
 loader = "fabric"
+
+[targets.creative-flat.requests.axiom]
+modrinth = "axiom"
+kind = "mod"
+prerelease = false
 
 [targets.creative-flat.requests.carpet]
 modrinth = "carpet"
@@ -833,6 +838,26 @@ size = 73423
 default_sides = ["server"]
 roots = ["fabricproxy-lite"]
 required = []
+incompatible = []
+optional = []
+
+[[targets.creative-flat.packages]]
+key = "modrinth:N6n5dqoA"
+name = "axiom"
+kind = "mod"
+project = "N6n5dqoA"
+version = "hrU6J3Vc"
+version_number = "6.2.1"
+url = "https://cdn.modrinth.com/data/N6n5dqoA/versions/hrU6J3Vc/Axiom-6.2.1-for-MC26.4.jar"
+filename = "Axiom-6.2.1-for-MC26.4.jar"
+sha512 = "679c2541be0d91a51fbce205d6ee0ccaeaec6f71bd329fdca176bbef05b196e8a062d29860bebe6224731b758cdff70d150cc85fbb0d517bf63417b774b25716"
+size = 46095797
+default_sides = [
+    "client",
+    "server",
+]
+roots = ["axiom"]
+required = ["modrinth:P7dR8mSH"]
 incompatible = []
 optional = []
 
