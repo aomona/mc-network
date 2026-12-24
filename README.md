@@ -32,6 +32,14 @@ IDはメインワールドの `xaeromap.txt` に保存する。既存ファイ�
 
 Java 25で `./map-id/build.sh` を実行すると両方のJARを生成し、保存形式と手元のXaeroクライアントJARでのデコードをテストする。事前にEnderpinでclient・survival・lobbyを同期し、FabricサーバーとPaperの展開済みライブラリを用意する。
 
+## LitematicaのServux再接続修正
+
+Litematica 0.30.2 は、Servuxのないサーバー（Paperロビーなど）に入ると接続を諦め、ゲームを再起動するまでServuxを使わなくなる。クライアント用の小さなMod `client/files/mods/aomona-litematica-fix.jar` で、切断・サーバー移動・`entityDataSync` の切り替え時に必ず再接続できるようにする。Litematica側で修正されたら削除する。
+
+Servuxを使うには、クライアントのLitematicaで `entityDataSync` をオンにする（初期値はオフ）。
+
+クライアントを同期した状態で、Java 25で `./litematica-fix/build.sh` を実行するとJARを生成し、実際のFabric LoaderとLitematicaで不具合の再現と修正をテストする。Litematicaの更新時にも実行する。
+
 ## 再起動の予告と投票
 
 本番CDでは変更対象が確定した時点で、最初の停止までの5分間を全サーバーで共有する。5分・1分・30秒前と途中参加時にゲーム内チャットで通知する。各台は表示された順に更新される。オンラインの全員が **[今すぐ再起動]** を押すと前倒しする。未投票者がいれば予定時刻まで待つ。退出で票は消え、接続者がゼロならすぐに進む。チャットのボタンは進行中の投票だけに有効で、プレイヤーが再起動処理を開始することはできない。

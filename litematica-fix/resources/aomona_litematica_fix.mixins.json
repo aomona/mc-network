@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "me.aomona.litematicafix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ServuxLitematicaHandlerMixin"],
+  "injectors": {"defaultRequire": 0}
+}

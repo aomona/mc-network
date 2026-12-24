@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "aomona_litematica_fix",
+  "version": "1.0.0",
+  "name": "Aomona Litematica Servux Fix",
+  "description": "Lets Litematica reconnect to Servux after visiting a server without it",
+  "environment": "client",
+  "mixins": ["aomona_litematica_fix.mixins.json"],
+  "depends": {"litematica": "*"}
+}

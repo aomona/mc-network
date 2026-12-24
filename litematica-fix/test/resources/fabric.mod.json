@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "aomona_litematica_fix_test",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": {"preLaunch": ["me.aomona.litematicafix.LockTest"]}
+}
