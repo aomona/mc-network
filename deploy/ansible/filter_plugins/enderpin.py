@@ -132,6 +132,7 @@ def workspace(source_root, relative, target, inspector, integration="none"):
         if len(version) < 2 or not version[0].isdigit() or not version[1].isdigit() or (int(version[0]), int(version[1])) < (1, 19):
             raise AnsibleFilterError("the Paper deployment template requires Minecraft 1.19 or newer")
     return {"path": str(path), "runtime": runtime, "target": target,
+            "input_scopes": inputs,  # Include directories removed since the last deployment.
             "inputs": [item for item in inputs if (path / item).is_dir()],
             "files": config["files"], "launch": config["launch"], "sources": config["sources"]}
 

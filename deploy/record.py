@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 
 import yaml
 
@@ -234,19 +235,33 @@ def write(path, value):
             temporary.unlink(missing_ok=True)
 
 
-def tracked_inputs(root, source):
+def tracked_inputs(root, source, target_inputs, baseline=None):
     tracked = set(record.decode() for record in run(["git", "ls-files", "-z"], cwd=root).split(b"\0") if record)
     workspace = Path(source["path"])
-    paths = [workspace / "enderpin.toml", workspace / "enderpin.lock"]
+    configs = [workspace / "enderpin.toml", workspace / "enderpin.lock"]
+    paths = configs.copy()
     for scope in source["inputs"]:
         paths.extend(path for path in (workspace / scope).rglob("*") if path.is_file())
-    if any(str(path.relative_to(root)) not in tracked for path in paths):
+    if any(path.relative_to(root).as_posix() not in tracked for path in paths):
         raise ValueError("all deployed workspace inputs must be tracked; ignored local files cannot be reproduced")
 
-    # Record provenance without exposing native values or their individual digests.
-    scopes = [workspace / name for name in ("enderpin.toml", "enderpin.lock", *source["inputs"])]
-    return run(["git", "--literal-pathspecs", "log", "--first-parent", "-1", "--format=%H", "HEAD", "--",
-                *(str(path.relative_to(root)) for path in scopes)], cwd=root, text=True).strip()
+    # Keep the last applied commit as provenance while this target's inputs match.
+    # Never put configuration values or individual file digests in the public record.
+    current = target_inputs(*(tomllib.loads(p.read_text(encoding="utf-8")) for p in configs), source["target"])
+    if baseline and re.fullmatch(r"[0-9a-f]{40}", baseline):
+        scopes = [(workspace / name).relative_to(root).as_posix() for name in source["input_scopes"]]
+        try:
+            changed = scopes and run(["git", "--literal-pathspecs", "diff", "--name-only",
+                                      baseline, "HEAD", "--", *scopes], cwd=root)
+            if not changed:
+                old = [tomllib.loads(run(["git", "show", f"{baseline}:{p.relative_to(root).as_posix()}"],
+                                         cwd=root).decode()) for p in configs]
+                if target_inputs(*old, source["target"]) == current:
+                    return baseline
+        except (ValueError, KeyError, TypeError):
+            # Missing history or an incompatible old format cannot prove a safe skip.
+            pass
+    return run(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
 
 
 def frozen_inventory(resolved):

@@ -20,7 +20,7 @@ import record
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def manifest(root, inventory_path, revision, config_revision=None, config_sha256=None):
+def manifest(root, inventory_path, revision, config_revision=None, config_sha256=None, previous=None):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("GITHUB_SHA must identify one commit")
     if record.run(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() != revision:
@@ -47,13 +47,16 @@ def manifest(root, inventory_path, revision, config_revision=None, config_sha256
             inspector = record.binary(variables["enderpin_inspector"], variables["enderpin_inspector_version"],
                                       variables["enderpin_inspector_sha256"])
         targets = []
+        old_targets = (previous or {}).get("hosts", {}).get(host, {}).get("targets", [])
+        revisions = {(t["workspace"], t["target"]): t["input_revision"] for t in old_targets}
         for instance in instances:
             # The shared filter consumes the canonical Rust configuration interface.
             integration = instance.get("integration", "none")
             source = filters.workspace(root, instance["workspace"], instance["target"],
                                        variables["enderpin_inspector"], integration)
             native.native_settings(source, instance)
-            input_revision = record.tracked_inputs(root, source)
+            baseline = revisions.get((instance["workspace"], source["target"]))
+            input_revision = record.tracked_inputs(root, source, filters.target_inputs, baseline)
             overrides = {key: instance[key] for key in ["address", "port", "fabric_proxy_hack_early_send",
                          "fabric_proxy_hack_message_chain"] if key in instance} if integration == "velocity" else {}
             targets.append({"input_revision": input_revision, "instance": instance["name"], "workspace": instance["workspace"],
@@ -121,7 +124,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     revision = os.environ["GITHUB_SHA"]
     previous = json.loads(args.previous.read_bytes()) if args.previous and args.previous.exists() else None
-    proposed = manifest(ROOT, args.inventory.resolve(), revision, args.config_revision, args.config_sha256)
+    proposed = manifest(ROOT, args.inventory.resolve(), revision, args.config_revision, args.config_sha256, previous)
     proposed["previous_manifest_sha256"] = record.digest(record.encoded(previous))
     if args.action == "plan":
         record.write(args.manifest, record.encoded(proposed))
